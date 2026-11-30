@@ -11,7 +11,7 @@ import {
     TabsList,
     TabsTrigger,
 } from "@/components/ui/tabs";
-import type { CreateWorkflowData, WorkflowAssignmentDraft } from "../types/workflow";
+import type { CreateWorkflowData, WorkflowAssignmentFormData } from "../types/workflow";
 import WorkflowAgentAssignmentForm from "./WorkflowAgentAssignmentForm";
 
 type CreateWorkflowDialogProps = {
@@ -61,9 +61,9 @@ export default function CreateWorkflowDialog({
 
     const [outputName, setOutputName] = useState("");
     const [outputDescription, setOutputDescription] = useState("");
-    const [outputFormat, setOutputFormat] =  useState<CreateWorkflowData["outputFormat"]>("markdown");
-const [assignments, setAssignments] = useState<WorkflowAssignmentDraft[]>([]);
-    const handleChangeName = (value:string) => {
+    const [outputFormat, setOutputFormat] = useState<CreateWorkflowData["outputFormat"]>("markdown");
+    const [assignments, setAssignments] = useState<WorkflowAssignmentFormData[]>([]);
+    const handleChangeName = (value: string) => {
         setName(value);
         setOutputName(value);
     }
@@ -80,12 +80,12 @@ const [assignments, setAssignments] = useState<WorkflowAssignmentDraft[]>([]);
             taskDescription: taskDescription?.trim(),
             outputName: outputName.trim(),
             outputDescription: outputDescription?.trim(),
-            assignments:assignments,
+            assignments: assignments,
             outputFormat,
         });
     };
 
-    
+
 
     return (
         <Dialog

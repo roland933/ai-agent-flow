@@ -1,8 +1,6 @@
 import { apiClient } from "@/api/client"
-import type { WorkflowOverviewApi,WorkflowTemplateApi } from "../types/workflow-api";
+import type { WorkflowOverviewApi,WorkflowTemplateApi,WorkflowTemplateCreateRequest,WorkflowTemplateUpdateRequest } from "../types/workflow-api";
 import { workflowEndpoints } from "./endpoints";
-import type { WorkflowTemplateCreateRequest } from "../types/workflow-api";
-
 
 export async function getWorkflows(): Promise<WorkflowOverviewApi[]> {
   return apiClient<WorkflowOverviewApi[]>(workflowEndpoints.all);
@@ -14,6 +12,23 @@ export async function createWorkflow(
 ): Promise<WorkflowTemplateApi> {
   return apiClient<WorkflowTemplateApi>(workflowEndpoints.create, {
     method: "POST",
+    body: data,
+  });
+}
+
+export async function deleteWorkflow(id: number): Promise<void> {
+  await apiClient<void>(workflowEndpoints.byId(id), {
+    method: "DELETE",
+  });
+}
+
+export async function updateWorkflow(
+  id:number,
+  data: WorkflowTemplateUpdateRequest,
+ 
+): Promise<WorkflowTemplateApi> {
+  return apiClient<WorkflowTemplateApi>(workflowEndpoints.byId(id), {
+    method: "PATCH",
     body: data,
   });
 }

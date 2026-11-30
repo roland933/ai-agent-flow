@@ -59,8 +59,11 @@ const {
   handleCreateWorkflow,
   handleDuplicate,
   handleDelete,
+  updateError,
+  isUpdating,
   isCreating,
   createError,
+  handleUpdateWorkflow,
 } = useWorkflowActions({
   setWorkflows,
   setExpandedIds,
@@ -81,19 +84,20 @@ const {
     setWorkflows,
   });
 
-  const {
-    editWorkflowDialogOpen,
-    editingWorkflowData,
-    taskDialogOpen,
-    editingTaskWorkflowId,
-    openEditWorkflow,
-    handleSaveWorkflow,
-    handleSaveWorkflowTask,
-    closeEditWorkflow,
-    closeEditTask,
-  } = useWorkflowEditor({
-    setWorkflows,
-  });
+const {
+  editWorkflowDialogOpen,
+  editingWorkflowData,
+  taskDialogOpen,
+  editingTaskWorkflowId,
+  openEditWorkflow,
+  handleSaveWorkflow,
+  handleSaveWorkflowTask,
+  closeEditWorkflow,
+  closeEditTask,
+} = useWorkflowEditor({
+  setWorkflows,
+  onUpdateWorkflow: handleUpdateWorkflow,
+});
 
 
   const { handleRun } = useWorkflowRunner({
@@ -172,12 +176,14 @@ const {
           }}
         />
 
-        <EditWorkflowDialog
-          open={editWorkflowDialogOpen}
-          onOpenChange={closeEditWorkflow}
-          workflow={editingWorkflowData}
-          onSubmit={handleSaveWorkflow}
-        />
+       <EditWorkflowDialog
+        open={editWorkflowDialogOpen}
+        onOpenChange={closeEditWorkflow}
+        workflow={editingWorkflowData}
+        onSubmit={handleSaveWorkflow}
+        isSubmitting={isUpdating}
+        error={updateError?.message ?? null}
+      />
 
         <div className="space-y-4">
           {isLoading ? (

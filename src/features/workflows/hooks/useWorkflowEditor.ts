@@ -1,15 +1,21 @@
 
-import { useState } from "react";
+import { useState, type Dispatch, type SetStateAction } from "react";
 
-import type { Workflow } from "../types/workflow";
-import type { CreateWorkflowData } from "../components/CreateWorkflowDialog";
+import type { CreateWorkflowData, Workflow } from "../types/workflow";
 
 interface UseWorkflowEditorProps {
-  setWorkflows: React.Dispatch<React.SetStateAction<Workflow[]>>;
+  setWorkflows: Dispatch<SetStateAction<Workflow[]>>;
+  
+  onUpdateWorkflow: (
+    id: number,
+    data: CreateWorkflowData
+  ) => Promise<void>;
+  
 }
 
 export function useWorkflowEditor({
   setWorkflows,
+  onUpdateWorkflow
 }: UseWorkflowEditorProps) {
   const [editWorkflowDialogOpen, setEditWorkflowDialogOpen] =
     useState(false);
@@ -32,6 +38,7 @@ export function useWorkflowEditor({
       name: workflow.name,
       description: workflow.description,
       taskTitle: workflow.taskTitle,
+      assignments:workflow.assignments,
       taskDescription: workflow.taskDescription,
       outputName: workflow.outputName,
       outputDescription: workflow.outputDescription,
@@ -41,16 +48,10 @@ export function useWorkflowEditor({
     setEditWorkflowDialogOpen(true);
   };
 
-  const handleSaveWorkflow = (data: CreateWorkflowData) => {
+  const handleSaveWorkflow = async (data: CreateWorkflowData) => {
     if (editingWorkflowId === null) return;
 
-    setWorkflows((current) =>
-      current.map((workflow) =>
-        workflow.id === editingWorkflowId
-          ? { ...workflow, ...data }
-          : workflow
-      )
-    );
+    await onUpdateWorkflow(editingWorkflowId, data);
 
     setEditWorkflowDialogOpen(false);
     setEditingWorkflowId(null);

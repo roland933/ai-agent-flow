@@ -20,6 +20,7 @@ export interface WorkflowAssignment {
   agentName: string;
   instructions: string;
   status: AgentStatus;
+   sequence: number;
 }
 
 export interface Workflow {
@@ -44,12 +45,12 @@ export interface CreateWorkflowData  {
     outputName: string;
     outputDescription: string;
     outputFormat: "markdown" | "json" | "text";
-    assignments: WorkflowAssignmentDraft[];
+    assignments: WorkflowAssignmentFormData[];
     error?: string | null;
 };
 
 
-export interface WorkflowAssignmentDraft {
+export interface WorkflowAssignmentFormData {
   agentId: number;
   instructions: string;
   sequence: number;

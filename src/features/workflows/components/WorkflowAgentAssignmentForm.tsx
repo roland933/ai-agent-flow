@@ -2,21 +2,28 @@
 import { ArrowDown, ArrowUp, Trash2 } from "lucide-react";
 
 import AgentSelector from "@/features/agents/components/AgentSelector";
-import { useAgentStore } from "@/features/agents/store/agentStore";
+import { useAgents } from "@/features/agents/hooks/useAgents";
 
-import type { WorkflowAssignmentDraft } from "../types/workflow";
+import type { WorkflowAssignmentFormData } from "../types/workflow";
 import { WORKFLOW_CONFIG } from "../config/config";
 
 type WorkflowAgentAssignmentFormProps = {
-  assignments: WorkflowAssignmentDraft[];
-  onChange: (assignments: WorkflowAssignmentDraft[]) => void;
+  assignments: WorkflowAssignmentFormData[];
+  onChange: (assignments: WorkflowAssignmentFormData[]) => void;
 };
 
 export default function WorkflowAgentAssignmentForm({
   assignments,
   onChange,
 }: WorkflowAgentAssignmentFormProps) {
-  const agents = useAgentStore((state) => state.agents);
+
+
+const {
+  data: agents = [],
+  isLoading,
+  isError,
+} = useAgents();
+
 
 const selectedAgentIds = [...assignments]
   .sort((a, b) => a.sequence - b.sequence)
@@ -96,6 +103,24 @@ const selectedAgentIds = [...assignments]
       }))
     );
   };
+
+  if (isLoading) {
+  return (
+    <div className="flex min-h-[200px] items-center justify-center">
+      <p className="text-sm text-slate-400">
+        Loading agents...
+      </p>
+    </div>
+  );
+}
+
+if (isError) {
+  return (
+    <div className="rounded-lg border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-400">
+      Failed to load agents. Please try again.
+    </div>
+  );
+}
 
   return (
     <div className="space-y-8">

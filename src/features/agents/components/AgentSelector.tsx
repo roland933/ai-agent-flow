@@ -1,8 +1,8 @@
 import { Check } from "lucide-react";
-import type { Agent } from "../types/agent";
+import type { WorkflowAgent } from "../types/workflow-agent";
 
 type AgentSelectorProps = {
-  agents: Agent[];
+  agents: WorkflowAgent[];
   selectedAgents: number[];
   onChange: (selectedAgents: number[]) => void;
   maxSelected?: number;

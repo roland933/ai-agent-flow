@@ -5,6 +5,8 @@ import { Dialog } from "@/features/ui/dialog/Dialog";
 import { Button } from "@/features/ui/button/Button";
 import AgentSelector from "@/features/agents/components/AgentSelector";
 import { useAgentStore } from "@/features/agents/store/agentStore";
+import { useAgents } from "@/features/agents/hooks/useAgents";
+import type { WorkflowAgent } from "@/features/agents/types/workflow-agent";
 
 type AgentAssignmentDialogProps = {
   open: boolean;
@@ -26,10 +28,21 @@ export default function AgentAssignmentDialog({
   excludedAgentIds = [],
   onSubmit,
 }: AgentAssignmentDialogProps) {
-  const agents = useAgentStore((state) => state.agents);
 
   const [selectedAgents, setSelectedAgents] = useState<number[]>([]);
   const [instructions, setInstructions] = useState("");
+
+  const {
+  data: agents = [],
+  isLoading,
+  isError,
+} = useAgents();
+
+const availableAgents = agents.filter(
+  (agent) =>
+    !excludedAgentIds.includes(agent.id) ||
+    selectedAgents.includes(agent.id),
+);
 
   useEffect(() => {
     if (!open) return;
@@ -40,11 +53,7 @@ export default function AgentAssignmentDialog({
     setInstructions(initialInstructions);
   }, [open, initialAgentId, initialInstructions]);
 
-  const availableAgents = agents.filter(
-    (agent) =>
-      !excludedAgentIds.includes(agent.id) ||
-      selectedAgents.includes(agent.id),
-  );
+
 
   const handleSubmit = () => {
     const agentId = selectedAgents[0];
@@ -78,9 +87,9 @@ export default function AgentAssignmentDialog({
             onClick={() => onOpenChange(false)}
           />
           <Button
+            disabled={selectedAgents.length === 0 || isLoading || isError}
             title={initialAgentId === null ? "Add agent" : "Save changes"}
             onClick={handleSubmit}
-            disabled={selectedAgents.length === 0}
           />
         </>
       }

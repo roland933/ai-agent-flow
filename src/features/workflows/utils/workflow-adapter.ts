@@ -34,6 +34,7 @@ export function mapWorkflowFromApi(
       agentName: assignment.agent_name,
       instructions: assignment.instructions ?? "",
       status: "idle",
+      sequence: assignment.sequence,
     })),
 
     outputName: data.output_name,

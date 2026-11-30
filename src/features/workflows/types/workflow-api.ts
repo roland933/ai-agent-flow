@@ -51,3 +51,13 @@ export interface WorkflowTemplateCreateRequest {
     sequence: number;
   }[];
 }
+
+
+export type WorkflowTemplateUpdateRequest = 
+  Partial<WorkflowTemplateCreateRequest>;
+
+
+  export interface UpdateWorkflowMutationParams {
+  id: number;
+  data: WorkflowTemplateUpdateRequest;
+}
