@@ -62,6 +62,11 @@ export default function CreateWorkflowDialog({
     const [outputName, setOutputName] = useState("");
     const [outputDescription, setOutputDescription] = useState("");
     const [outputFormat, setOutputFormat] =  useState<CreateWorkflowData["outputFormat"]>("markdown");
+const [assignments, setAssignments] = useState<WorkflowAssignmentDraft[]>([]);
+    const handleChangeName = (value:string) => {
+        setName(value);
+        setOutputName(value);
+    }
 
     const handleSubmit = async () => {
         if (!name.trim() || !taskTitle.trim() || !outputName.trim() || isSubmitting) {
@@ -75,11 +80,12 @@ export default function CreateWorkflowDialog({
             taskDescription: taskDescription?.trim(),
             outputName: outputName.trim(),
             outputDescription: outputDescription?.trim(),
+            assignments:assignments,
             outputFormat,
         });
     };
 
-    const [assignments, setAssignments] = useState<WorkflowAssignmentDraft[]>([]);
+    
 
     return (
         <Dialog
@@ -122,7 +128,7 @@ export default function CreateWorkflowDialog({
                             <FormField
                                 label="Workflow name"
                                 value={name}
-                                onChange={setName}
+                                onChange={handleChangeName}
                                 placeholder="e.g. Content research workflow"
                                 required
                             />

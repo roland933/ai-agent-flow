@@ -44,7 +44,7 @@ export interface CreateWorkflowData  {
     outputName: string;
     outputDescription: string;
     outputFormat: "markdown" | "json" | "text";
-
+    assignments: WorkflowAssignmentDraft[];
     error?: string | null;
 };
 

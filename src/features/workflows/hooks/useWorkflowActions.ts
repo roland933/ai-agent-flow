@@ -2,8 +2,8 @@
 import type { Dispatch, SetStateAction } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import type { Workflow } from "../types/workflow";
-import type { CreateWorkflowData } from "../components/CreateWorkflowDialog";
+import type { CreateWorkflowData, Workflow } from "../types/workflow";
+
 import type { WorkflowTemplateCreateRequest } from "../types/workflow-api";
 
 import { workflowMutations } from "../queries/workflow-mutations";
@@ -39,7 +39,11 @@ export function useWorkflowActions({
       output_name: data.outputName,
       output_description: data.outputDescription || null,
       output_format: data.outputFormat,
-      assignments: [],
+      assignments: data.assignments.map((assignment) => ({
+          agent_id: assignment.agentId,
+          instructions: assignment.instructions.trim() || null,
+          sequence: assignment.sequence,
+        })),
     };
 
     const created = await createMutation.mutateAsync(payload);

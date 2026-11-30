@@ -43,12 +43,7 @@ export default function Overview() {
     refetch,
   } = useWorkflows();
 
-
-
-
-
   const { workflows, setWorkflows } = useWorkflowState();
-
   const [expandedIds, setExpandedIds] = useState<number[]>([1]);
   const [createWorkflowDialogOpen, setCreateWorkflowDialogOpen] = useState(false);
 
