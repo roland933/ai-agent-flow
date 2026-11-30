@@ -97,15 +97,7 @@ export default function TasksPage() {
 
   return (
     <DashboardLayout>
-      <RunWorkflowDialog
-        open={runDialogOpen}
-        onOpenChange={setRunDialogOpen}
-        onContinue={handleRunConfirm}
-        task={task}
-        isPending={runTaskMutation.isPending}
-        error={runTaskMutation.error?.message ?? null}
-
-      />
+   
       <AgentAssignmentsDialog
         open={assignmentsDialogOpen}
         onOpenChange={setAssignmentsDialogOpen}
@@ -117,33 +109,13 @@ export default function TasksPage() {
         onSubmit={handleAssignAgent}
       />
 
-      <CreateTaskDialog
-        open={createDialogOpen}
-        onOpenChange={setCreateDialogOpen}
-      />
-
-      <EditTaskDialog
-        task={task}
-        open={editDialogOpen}
-        onOpenChange={handleEditDialogChange}
-      />
-
-      <DeleteTaskDialog
-        open={deleteDialogOpen}
-        onOpenChange={setDeleteDialogOpen}
-        onContinue={handleDeleteConfirm}
-      />
 
       <HeaderLayout
         title="Tasks"
         subTitle="Track and manage your AI agent tasks."
         icon={<ClipboardList size={24} />}
       >
-        <Button
-          title="Create Task"
-          icon={<Plus size={17} />}
-          onClick={() => setCreateDialogOpen(true)}
-        />
+       
       </HeaderLayout>
 
       <FilterBox onReset={handleResetFilters}>

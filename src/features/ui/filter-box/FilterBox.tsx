@@ -16,17 +16,17 @@ export function FilterBox({
   resetLabel = "Reset filters",
 }: FilterBoxProps) {
   return (
-    <section className="mb-6 rounded-2xl border border-white/[0.10] bg-white/[0.035] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-xl">
+    <section className="mb-6 rounded-2xl border border-[#303444]/20 bg-[#121620] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] ">
       <div className="mb-4 flex items-center justify-between">
         <h2 className="flex items-center gap-2 font-semibold text-slate-100">
-          <ListFilter size={17} className="text-emerald-300" />
+          <ListFilter size={17} className="text-purple-300" />
           {title}
         </h2>
 
         <button
           type="button"
           onClick={onReset}
-          className="text-sm text-slate-400 transition-colors hover:text-emerald-300"
+          className="text-sm text-slate-400 transition-colors hover:text-purple-200 hover:cursor-pointer"
         >
           {resetLabel}
         </button>

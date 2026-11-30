@@ -24,9 +24,8 @@ export default function DataTable<T>({
   return (
     <div
       className={[
-        "overflow-x-auto rounded-2xl border border-white/[0.10]",
-        "bg-white/[0.035] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]",
-        "backdrop-blur-xl",
+        "overflow-x-auto rounded-2xl  border-[#303444]/20 bg-[#121620] ",
+        "shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]",
         className ?? "",
       ].join(" ")}
     >
@@ -34,7 +33,7 @@ export default function DataTable<T>({
         <TableHeader>
           <TableRow
             className={[
-              "border-b border-white/[0.08] hover:bg-transparent",
+              "border-b border-[#303444]/20 hover:bg-transparent",
               headerClassName ?? "",
             ].join(" ")}
           >
@@ -58,7 +57,7 @@ export default function DataTable<T>({
               key={getRowId(row)}
               onClick={() => onRowClick?.(row)}
               className={[
-                "border-b border-white/[0.06] transition-colors",
+                "border-b border-[#303444]/20 transition-colors",
                 "hover:bg-white/[0.035]",
                 "last:border-b-0",
                 onRowClick ? "cursor-pointer" : "",

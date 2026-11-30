@@ -29,32 +29,7 @@ export function getTaskColumns({
       cell: (task) => (
         <TableActions
           actions={[
-            {
-              key: `Delete ${task.title}`,
-              label: `Delete `,
-              icon: <Trash2 size={16} />,
-              onClick: () => onDeleteTask(task),
-             
-
-            },
-            {
-              key: `Assign ${task.title}`,
-              label: `Assign`,
-              icon: <UserPlus size={16} />,
-              onClick: () => onAssignAgent(task),
-              visible: true,
-
-            },
-
-
-            {
-              key: `Run ${task.title}`,
-              label: "Run",
-              icon: <Play size={16} />,
-              onClick: () => onRunTask(task),
-              disabled: !hasAssignments(task),
-             
-            },
+     
 
           ]}
         />

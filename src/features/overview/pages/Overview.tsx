@@ -71,18 +71,19 @@ const {
 });
 
 
-  const {
-    assignmentModalOpen,
-    setAssignmentModalOpen,
-    editingAssignment,
-    setEditingAssignment,
-    openEditAssignmentModal,
-    openAddAssignmentModal,
-    handleSaveAssignment,
-    handleDeleteAgent,
-  } = useWorkflowAgents({
-    setWorkflows,
-  });
+ const {
+  assignmentModalOpen,
+  setAssignmentModalOpen,
+  editingAssignment,
+  setEditingAssignment,
+  openEditAssignmentModal,
+  openAddAssignmentModal,
+  handleSaveAssignment,
+  handleDeleteAgent,
+} = useWorkflowAgents({
+  workflows,
+  onUpdateWorkflow: handleUpdateWorkflow,
+});
 
 const {
   editWorkflowDialogOpen,

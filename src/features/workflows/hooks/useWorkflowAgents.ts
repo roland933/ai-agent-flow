@@ -1,14 +1,18 @@
-
 import { useState } from "react";
 
-import { useAgentStore } from "@/features/agents/store/agentStore";
+import type {
+  Workflow,
+  WorkflowAssignment,
+} from "../types/workflow";
 
-import type { Workflow, WorkflowAssignment, AgentStatus } from "../types/workflow";
-import { WORKFLOW_CONFIG } from "../config/config";
-
+import type { CreateWorkflowData } from "../types/workflow";
 
 interface UseWorkflowAgentsProps {
-  setWorkflows: React.Dispatch<React.SetStateAction<Workflow[]>>;
+  workflows: Workflow[];
+  onUpdateWorkflow: (
+    id: number,
+    data: CreateWorkflowData
+  ) => Promise<void>;
 }
 
 interface AssignmentFormData {
@@ -17,10 +21,9 @@ interface AssignmentFormData {
 }
 
 export function useWorkflowAgents({
-  setWorkflows,
+  workflows,
+  onUpdateWorkflow,
 }: UseWorkflowAgentsProps) {
-  const agents = useAgentStore((state) => state.agents);
-
   const [assignmentModalOpen, setAssignmentModalOpen] = useState(false);
 
   const [editingAssignment, setEditingAssignment] = useState<{
@@ -49,82 +52,91 @@ export function useWorkflowAgents({
     setAssignmentModalOpen(true);
   };
 
-  const handleSaveAssignment = (data: AssignmentFormData) => {
+  const handleSaveAssignment = async (data: AssignmentFormData) => {
     if (!editingAssignment) return;
 
-    const selectedAgent = agents.find(
-      (agent) => agent.id === data.agentId
+    const workflow = workflows.find(
+      (item) => item.id === editingAssignment.workflowId
     );
 
-    if (!selectedAgent) return;
+    if (!workflow) return;
 
-    setWorkflows((prev) =>
-      prev.map((workflow) => {
-        if (workflow.id !== editingAssignment.workflowId) {
-          return workflow;
-        }
+    let assignments = [...workflow.assignments];
 
-        if (editingAssignment.assignmentId === null) {
-          if (
-            workflow.assignments.length >= WORKFLOW_CONFIG.MAX_AGENTS
-          ) {
-            return workflow;
-          }
+    if (editingAssignment.assignmentId === null) {
+      assignments.push({
+        id: 0,
+        agentId: data.agentId,
+        agentName: "",
+        instructions: data.instructions,
+        status: "idle",
+        sequence: assignments.length,
+      });
+    } else {
+      assignments = assignments.map((assignment) =>
+        assignment.id === editingAssignment.assignmentId
+          ? {
+              ...assignment,
+              agentId: data.agentId,
+              instructions: data.instructions,
+            }
+          : assignment
+      );
+    }
 
-          return {
-            ...workflow,
-            assignments: [
-              ...workflow.assignments,
-              {
-                id: Date.now(),
-                agentId: selectedAgent.id,
-                agentName: selectedAgent.name,
-                instructions: data.instructions,
-                status: "idle" as AgentStatus,
-              },
-            ],
-          };
-        }
-
-        return {
-          ...workflow,
-          assignments: workflow.assignments.map((assignment) =>
-            assignment.id === editingAssignment.assignmentId
-              ? {
-                  ...assignment,
-                  agentId: selectedAgent.id,
-                  agentName: selectedAgent.name,
-                  instructions: data.instructions,
-                }
-              : assignment
-          ),
-        };
+    const updatedAssignments = assignments.map(
+      (assignment, index) => ({
+        agentId: assignment.agentId,
+        instructions: assignment.instructions,
+        sequence: index + 1,
       })
     );
+
+    await onUpdateWorkflow(workflow.id, {
+      name: workflow.name,
+      description: workflow.description,
+      taskTitle: workflow.taskTitle,
+      taskDescription: workflow.taskDescription,
+      outputName: workflow.name,
+      outputDescription: workflow.outputDescription,
+      outputFormat: workflow.outputFormat,
+      assignments: updatedAssignments,
+    });
 
     setEditingAssignment(null);
   };
 
-  const handleDeleteAgent = (
+  const handleDeleteAgent = async (
     workflowId: number,
     assignmentId: number
   ) => {
-    setWorkflows((current) =>
-      current.map((workflow) =>
-        workflow.id === workflowId
-          ? {
-              ...workflow,
-              assignments: workflow.assignments.filter(
-                (assignment) => assignment.id !== assignmentId
-              ),
-            }
-          : workflow
-      )
+    const workflow = workflows.find(
+      (item) => item.id === workflowId
     );
+
+    if (!workflow) return;
+
+    const assignments = workflow.assignments
+      .filter((assignment) => assignment.id !== assignmentId)
+      .map((assignment, index) => ({
+        agentId: assignment.agentId,
+        instructions: assignment.instructions,
+        sequence: index + 1
+      }));
+
+    await onUpdateWorkflow(workflow.id, {
+      name: workflow.name,
+      description: workflow.description,
+      taskTitle: workflow.taskTitle,
+      taskDescription: workflow.taskDescription,
+      outputName: workflow.name,
+      outputDescription: workflow.outputDescription,
+      outputFormat: workflow.outputFormat,
+      assignments,
+    });
   };
 
   return {
-    agents,
     assignmentModalOpen,
     setAssignmentModalOpen,
     editingAssignment,
