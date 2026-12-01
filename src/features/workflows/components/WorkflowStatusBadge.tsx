@@ -30,6 +30,7 @@ export default function WorkflowStatusBadge({ status }: { status: AgentStatus | 
     : taskStatusStyles[status as TaskStatus];
 
   return (
+    
     <span className={`rounded-full border px-2.5 py-1 text-[11px] font-medium ${styles}`}>
       {labels[status]}
     </span>

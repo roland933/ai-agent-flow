@@ -101,9 +101,16 @@ const {
 });
 
 
-  const { handleRun } = useWorkflowRunner({
-    setWorkflows,
-  });
+const {
+  handleRun,
+  activeTaskId,
+  execution,
+  isPolling,
+  activeWorkflowId,
+  isError:IsRunnerError,
+  error: executionError,
+} = useWorkflowRunner();
+
 
   const toggleExpanded = (id: number) => {
     setExpandedIds((current) =>
@@ -211,7 +218,7 @@ const {
                   key={workflow.id}
                   workflow={workflow}
                   isExpanded={expandedIds.includes(workflow.id)}
-                  isRunning={workflow.taskStatus === "running"}
+  
                   maxAgents={WORKFLOW_CONFIG.MAX_AGENTS}
                   onToggle={toggleExpanded}
                   onRun={handleRun}
@@ -221,6 +228,9 @@ const {
                   onEditAgent={openEditAssignmentModal}
                   onDeleteAgent={handleDeleteAgent}
                   onAddAgent={openAddAssignmentModal}
+                   execution={
+    activeWorkflowId === workflow.id ? execution ?? null : null
+  }
                 />
               ))}
 

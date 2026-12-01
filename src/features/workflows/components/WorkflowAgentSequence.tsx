@@ -2,12 +2,15 @@
 import { ArrowRight, Bot, Pencil, Plus, Trash2 } from "lucide-react";
 
 import type { WorkflowAssignment } from "../types/workflow";
-import { default as  WorkflowStatusBadge } from "./WorkflowStatusBadge";
+import { default as WorkflowStatusBadge } from "./WorkflowStatusBadge";
+import type { WorkflowExecutionApi } from "../types/workflow-api";
+
 
 interface WorkflowAgentSequenceProps {
   workflowId: number;
   assignments: WorkflowAssignment[];
   isRunning: boolean;
+  execution: WorkflowExecutionApi | null;
   maxAgents: number;
   onEditAgent: (
     workflowId: number,
@@ -22,10 +25,12 @@ export default function WorkflowAgentSequence({
   assignments,
   isRunning,
   maxAgents,
+  execution,
   onEditAgent,
   onDeleteAgent,
   onAddAgent,
 }: WorkflowAgentSequenceProps) {
+  
   return (
     <>
       <div className="mb-3 flex items-center justify-between">
@@ -39,66 +44,75 @@ export default function WorkflowAgentSequence({
       </div>
 
       <div className="flex items-stretch gap-3 overflow-x-auto pb-3">
-        {assignments.map((assignment, index) => (
-          <div
-            key={assignment.id}
-            className="flex shrink-0 items-center gap-3"
-          >
-            <div className="w-[230px] rounded-xl border p-4 transition-colors">
-              <div className="mb-3 flex items-center justify-between">
-                <span className="text-[11px] font-semibold uppercase tracking-wider opacity-80">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <Bot size={17} />
+        {assignments.map((assignment, index) => {
+          const result = execution?.results.find(
+            (result) => result.agent_id === assignment.agentId
+          );
+
+          const agentStatus =
+            result?.status === "in_progress"
+              ? "running"
+              : result?.status ?? assignment.status;
+
+          return (
+            <div
+              key={assignment.id}
+              className="flex shrink-0 items-center gap-3"
+            >
+              <div className="w-[230px] rounded-xl border p-4 transition-colors">
+                <div className="mb-3 flex items-center justify-between">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider opacity-80">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <Bot size={17} />
+                </div>
+
+                <h4 className="truncate text-sm font-semibold text-[#F1F2F7]">
+                  {assignment.agentName}
+                </h4>
+
+                <div className="mt-3">
+                  <WorkflowStatusBadge status={agentStatus} />
+                </div>
+
+                <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
+                  <button
+                    onClick={() => onEditAgent(workflowId, assignment)}
+                    disabled={isRunning}
+                    title={
+                      assignment.instructions
+                        ? "Edit instructions"
+                        : "Add instructions"
+                    }
+                    className="hover:cursor-pointer rounded-lg p-2 text-current transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
+                  >
+                    {assignment.agentId ? (
+                      <Pencil size={16} />
+                    ) : (
+                      <Plus size={17} />
+                    )}
+                  </button>
+
+                  <button
+                    onClick={() => onDeleteAgent(workflowId, assignment.id)}
+                    disabled={isRunning}
+                    title="Remove agent"
+                    className="rounded-lg p-2 text-current transition-colors hover:bg-red-500/10 hover:text-red-400 disabled:cursor-not-allowed disabled:opacity-30"
+                  >
+                    <Trash2 size={16} />
+                  </button>
+                </div>
               </div>
 
-              <h4 className="truncate text-sm font-semibold text-[#F1F2F7]">
-                {assignment.agentName}
-              </h4>
-
-              <div className="mt-3">
-                <WorkflowStatusBadge status={assignment.status} />
-              </div>
-
-              <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
-                <button
-                  onClick={() => onEditAgent(workflowId, assignment)}
-                  disabled={isRunning}
-                  title={
-                    assignment.instructions
-                      ? "Edit instructions"
-                      : "Add instructions"
-                  }
-                  className="hover:cursor-pointer rounded-lg p-2 text-current transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
-                >
-                  {assignment.agentId ? (
-                    <Pencil size={16} />
-                  ) : (
-                    <Plus size={17} />
-                  )}
-                </button>
-
-                <button
-                  onClick={() =>
-                    onDeleteAgent(workflowId, assignment.id)
-                  }
-                  disabled={isRunning}
-                  title="Remove agent"
-                  className="rounded-lg p-2 text-current transition-colors hover:bg-red-500/10 hover:text-red-400 disabled:cursor-not-allowed disabled:opacity-30"
-                >
-                  <Trash2 size={16} />
-                </button>
-              </div>
+              {index !== assignments.length - 1 && (
+                <ArrowRight
+                  size={18}
+                  className="shrink-0 text-[#6F668F]"
+                />
+              )}
             </div>
-
-            {index !== assignments.length - 1 && (
-              <ArrowRight
-                size={18}
-                className="shrink-0 text-[#6F668F]"
-              />
-            )}
-          </div>
-        ))}
+          );
+        })}
 
         {assignments.length < maxAgents && (
           <>

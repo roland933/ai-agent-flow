@@ -1,3 +1,4 @@
+import type { ExecutionStatus } from "@/features/executions/types/execution";
 
 
 export type ApiOutputFormat = "markdown" | "json" | "text";
@@ -28,7 +29,7 @@ export interface WorkflowTemplateApi {
 export interface WorkflowRunApi {
   id: number;
   title: string;
-  status: string;
+  status: ExecutionStatus;
 }
 
 export interface WorkflowOverviewApi extends WorkflowTemplateApi {
@@ -60,4 +61,25 @@ export type WorkflowTemplateUpdateRequest =
   export interface UpdateWorkflowMutationParams {
   id: number;
   data: WorkflowTemplateUpdateRequest;
+}
+
+
+export interface WorkflowRunRequestResponse {
+  task_id: number;
+  status: "accepted";
+  message: string;
+}
+
+export interface AssignmentResultApi {
+  assignment_id: number;
+  agent_id: number;
+  status: ExecutionStatus;
+  output: Record<string, unknown> | null;
+}
+
+export interface WorkflowExecutionApi {
+  task_id: number;
+  status: ExecutionStatus;
+  message: string;
+  results: AssignmentResultApi[];
 }

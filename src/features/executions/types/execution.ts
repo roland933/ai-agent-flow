@@ -1,9 +1,8 @@
 export type ExecutionStatus =
-  | "Queued"
-  | "Running"
-  | "Completed"
-  | "Failed"
-  | "Cancelled";
+  | "pending"
+  | "in_progress"
+  | "completed"
+  | "failed";
 
 export type Execution = {
   id: number;

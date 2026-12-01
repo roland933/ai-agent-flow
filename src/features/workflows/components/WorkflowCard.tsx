@@ -15,12 +15,14 @@ import {
   WorkflowAgentSequence,
   WorkflowTaskSection,
 } from ".";
+import type { WorkflowExecutionApi } from "../types/workflow-api";
+
 
 interface WorkflowCardProps {
   workflow: Workflow;
   isExpanded: boolean;
-  isRunning: boolean;
   maxAgents: number;
+  execution: WorkflowExecutionApi | null;
   onToggle: (workflowId: number) => void;
   onRun: (workflow: Workflow) => void;
   onEdit: (workflow: Workflow) => void;
@@ -37,8 +39,8 @@ interface WorkflowCardProps {
 export default function WorkflowCard({
   workflow,
   isExpanded,
-  isRunning,
   maxAgents,
+  execution,
   onToggle,
   onRun,
   onEdit,
@@ -48,7 +50,15 @@ export default function WorkflowCard({
   onDeleteAgent,
   onAddAgent,
 }: WorkflowCardProps) {
+
+  const workflowStatus =  execution?.status === "in_progress" ? "running" : execution?.status ?? workflow.taskStatus;
+
+  const isWorkflowRunning = execution?.status === "in_progress";
+
+
   return (
+
+
     <article className="overflow-hidden rounded-2xl border border-[#303444] bg-[#121620] shadow-lg shadow-black/10 ">
       <div className="flex flex-wrap items-center justify-between gap-4 p-5">
         <button
@@ -77,21 +87,23 @@ export default function WorkflowCard({
         </button>
 
         <div className="flex items-center gap-2">
-          <WorkflowStatusBadge status={workflow.taskStatus} />
+            <div className="border-r border-[#303444]/50  mr-5 py-5 px-5">
+             <WorkflowStatusBadge status={workflowStatus} />
+          </div>
 
           <button
             onClick={() => onRun(workflow)}
-            disabled={isRunning || workflow.assignments.length === 0}
+            disabled={isWorkflowRunning || workflow.assignments.length === 0}
             title="Run workflow"
             className="hover:cursor-pointer flex items-center gap-2 rounded-lg bg-[#8B7CF6] px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-[#7969E8] disabled:cursor-not-allowed disabled:bg-[#303444] disabled:text-[#777D8B]"
           >
-            {isRunning ? <Lock size={14} /> : <Play size={14} />}
-            {isRunning ? "Running..." : "Run"}
+            {isWorkflowRunning ? <Lock size={14} /> : <Play size={14} />}
+            {isWorkflowRunning ? "Running..." : "Run"}
           </button>
 
           <button
             onClick={() => onEdit(workflow)}
-            disabled={isRunning}
+            disabled={isWorkflowRunning}
             title="Edit workflow"
             className="hover:cursor-pointer  rounded-lg p-2 text-[#9299AA] transition-colors hover:bg-[#252B38] hover:text-[#A99FFF] disabled:cursor-not-allowed disabled:opacity-30"
           >
@@ -100,7 +112,7 @@ export default function WorkflowCard({
 
           <button
             onClick={() => onDuplicate(workflow)}
-            disabled={isRunning}
+            disabled={isWorkflowRunning}
             title="Duplicate workflow"
             className="hover:cursor-pointer  rounded-lg p-2 text-[#9299AA] transition-colors hover:bg-[#252B38] hover:text-[#A99FFF] disabled:opacity-30"
           >
@@ -109,7 +121,7 @@ export default function WorkflowCard({
 
           <button
             onClick={() => onDelete(workflow.id)}
-            disabled={isRunning}
+            disabled={isWorkflowRunning}
             title="Delete workflow"
             className="hover:cursor-pointer rounded-lg p-2 text-[#9299AA] transition-colors hover:bg-red-500/10 hover:text-red-400 disabled:opacity-30"
           >
@@ -123,16 +135,17 @@ export default function WorkflowCard({
           <WorkflowTaskSection title={workflow.taskTitle} />
 
           <WorkflowAgentSequence
+            execution={execution}
             workflowId={workflow.id}
             assignments={workflow.assignments}
-            isRunning={isRunning}
+            isRunning={isWorkflowRunning}
             maxAgents={maxAgents}
             onEditAgent={onEditAgent}
             onDeleteAgent={onDeleteAgent}
             onAddAgent={onAddAgent}
           />
 
-          {isRunning && (
+          {isWorkflowRunning && (
             <div className="mt-3 flex items-center gap-2 text-xs text-blue-300">
               <Lock size={13} />
               Workflow is running. Editing is disabled.

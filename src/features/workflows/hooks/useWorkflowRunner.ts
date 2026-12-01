@@ -1,83 +1,45 @@
-
-import type { Dispatch, SetStateAction } from "react";
+import { useState } from "react";
 
 import type { Workflow } from "../types/workflow";
+import { runWorkflow } from "../api/workflow-api";
+import { useWorkflowStatus } from "./useWorkflowStatus";
 
-interface UseWorkflowRunnerProps {
-  setWorkflows: Dispatch<SetStateAction<Workflow[]>>;
-}
+export function useWorkflowRunner() {
+  const [activeTaskId, setActiveTaskId] = useState<number | null>(null);
+  const [activeWorkflowId, setActiveWorkflowId] = useState<number | null>(null);
+  const {
+    data: execution,
+    isLoading: isPolling,
+    isError,
+    error,
+  } = useWorkflowStatus(activeTaskId);
 
-export function useWorkflowRunner({
-  setWorkflows,
-}: UseWorkflowRunnerProps) {
   const handleRun = async (workflow: Workflow) => {
     if (
       workflow.taskStatus === "running" ||
-      workflow.assignments.length === 0
+      workflow.assignments.length === 0 ||
+      activeTaskId !== null
     ) {
       return;
     }
 
-    const workflowId = workflow.id;
-
-    setWorkflows((current) =>
-      current.map((item) =>
-        item.id === workflowId
-          ? {
-              ...item,
-              taskStatus: "running",
-              assignments: item.assignments.map((assignment, index) => ({
-                ...assignment,
-                status: index === 0 ? "running" : "pending",
-              })),
-            }
-          : item
-      )
-    );
-
-    // Demo-only sequential execution.
-    for (let index = 0; index < workflow.assignments.length; index++) {
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-
-      setWorkflows((current) =>
-        current.map((item) =>
-          item.id === workflowId
-            ? {
-                ...item,
-                assignments: item.assignments.map(
-                  (assignment, assignmentIndex) => ({
-                    ...assignment,
-                    status:
-                      assignmentIndex <= index
-                        ? "completed"
-                        : assignmentIndex === index + 1
-                          ? "running"
-                          : "pending",
-                  })
-                ),
-              }
-            : item
-        )
-      );
+    try {
+      setActiveWorkflowId(workflow.id);
+      const response = await runWorkflow(workflow.id);
+    
+      setActiveTaskId(response.task_id);
+    } catch (error) {
+      console.error("Failed to start workflow:", error);
     }
-
-    setWorkflows((current) =>
-      current.map((item) =>
-        item.id === workflowId
-          ? {
-              ...item,
-              taskStatus: "completed",
-              assignments: item.assignments.map((assignment) => ({
-                ...assignment,
-                status: "completed",
-              })),
-            }
-          : item
-      )
-    );
   };
 
   return {
     handleRun,
+    activeTaskId,
+    activeWorkflowId,
+    execution,
+    isPolling,
+    isError,
+    error,
   };
 }

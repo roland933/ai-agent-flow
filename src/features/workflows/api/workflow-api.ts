@@ -1,5 +1,5 @@
 import { apiClient } from "@/api/client"
-import type { WorkflowOverviewApi,WorkflowTemplateApi,WorkflowTemplateCreateRequest,WorkflowTemplateUpdateRequest } from "../types/workflow-api";
+import type { WorkflowOverviewApi,WorkflowTemplateApi,WorkflowTemplateCreateRequest,WorkflowTemplateUpdateRequest,WorkflowRunRequestResponse,WorkflowExecutionApi } from "../types/workflow-api";
 import { workflowEndpoints } from "./endpoints";
 
 export async function getWorkflows(): Promise<WorkflowOverviewApi[]> {
@@ -31,4 +31,24 @@ export async function updateWorkflow(
     method: "PATCH",
     body: data,
   });
+}
+
+
+export async function runWorkflow(
+  id: number
+): Promise<WorkflowRunRequestResponse> {
+  return apiClient<WorkflowRunRequestResponse>(
+    workflowEndpoints.run(id),
+    {
+      method: "POST",
+    }
+  );
+}
+
+export async function getWorkflowStatus(
+  taskId: number
+): Promise<WorkflowExecutionApi> {
+  return apiClient<WorkflowExecutionApi>(
+    `/tasks/${taskId}/workflow`
+  );
 }
