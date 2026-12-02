@@ -1,6 +1,5 @@
 
 import type { ReactNode } from "react";
-import { Bell } from "lucide-react";
 import AppSidebar from "@/components/layout/AppSidebar";
 
 type DashboardLayoutProps = {
@@ -12,7 +11,7 @@ export default function DashboardLayout({
 }: DashboardLayoutProps) {
   
 return (
-  <div className="min-h-screen bg-[#0B0D12] text-[#F1F2F7]">
+  <div className="min-h-screen bg-background text-[#F1F2F7]">
     <div className="flex min-h-screen">
       <AppSidebar />
 

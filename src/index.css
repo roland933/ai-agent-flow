@@ -65,6 +65,42 @@
   color-scheme: dark;
 }
 
+[data-theme="christmas"] {
+  --background: oklch(0.13 0.025 155);
+  --foreground: oklch(0.96 0.015 90);
+
+  --card: oklch(0.18 0.03 155);
+  --card-foreground: oklch(0.96 0.015 90);
+
+  --popover: oklch(0.18 0.03 155);
+  --popover-foreground: oklch(0.96 0.015 90);
+
+  --primary: oklch(0.75 0.13 85);
+  --primary-foreground: oklch(0.18 0.03 155);
+
+  --secondary: oklch(0.23 0.035 155);
+  --secondary-foreground: oklch(0.94 0.015 90);
+
+  --muted: oklch(0.22 0.025 155);
+  --muted-foreground: oklch(0.7 0.025 100);
+
+  --accent: oklch(0.28 0.06 155);
+  --accent-foreground: oklch(0.96 0.015 90);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.75 0.13 85);
+
+  --sidebar: oklch(0.15 0.03 155);
+  --sidebar-foreground: oklch(0.93 0.015 90);
+  --sidebar-primary: oklch(0.75 0.13 85);
+  --sidebar-primary-foreground: oklch(0.18 0.03 155);
+  --sidebar-accent: oklch(0.23 0.05 155);
+  --sidebar-accent-foreground: oklch(0.96 0.015 90);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.75 0.13 85);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -130,3 +166,5 @@ body {
     @apply font-sans;
   }
 }
+
+

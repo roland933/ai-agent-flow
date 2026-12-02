@@ -59,28 +59,28 @@ export default function WorkflowCard({
   return (
 
 
-    <article className="overflow-hidden rounded-2xl border border-[#303444] bg-[#121620] shadow-lg shadow-black/10 ">
+  <article className="overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-lg shadow-black/10">
       <div className="flex flex-wrap items-center justify-between gap-4 p-5">
         <button
           onClick={() => onToggle(workflow.id)}
           className="flex min-w-0 flex-1 items-center gap-3 text-left"
         >
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#8B7CF6]/20 bg-[#8B7CF6]/10 text-[#A99FFF]">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary">
             <GitBranch size={19} />
           </div>
 
           <div className="min-w-0">
-            <h3 className="truncate font-semibold text-[#F1F2F7]">
+           <h3 className="truncate font-semibold text-foreground">
               {workflow.name}
             </h3>
-            <p className="mt-1 truncate text-sm text-[#9299AA]">
+         <p className="mt-1 truncate text-sm text-muted-foreground">
               {workflow.description}
             </p>
           </div>
 
           <ChevronDown
             size={18}
-            className={`ml-2 shrink-0 text-[#9299AA] transition-transform ${
+            className={`ml-2 shrink-0 text-muted-foreground transition-transform ${
               isExpanded ? "rotate-180" : ""
             }`}
           />
@@ -95,7 +95,7 @@ export default function WorkflowCard({
             onClick={() => onRun(workflow)}
             disabled={isWorkflowRunning || workflow.assignments.length === 0}
             title="Run workflow"
-            className="hover:cursor-pointer flex items-center gap-2 rounded-lg bg-[#8B7CF6] px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-[#7969E8] disabled:cursor-not-allowed disabled:bg-[#303444] disabled:text-[#777D8B]"
+          className="flex cursor-pointer items-center gap-2 rounded-lg bg-primary px-3 py-2 text-xs font-medium text-primary-foreground transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
           >
             {isWorkflowRunning ? <Lock size={14} /> : <Play size={14} />}
             {isWorkflowRunning ? "Running..." : "Run"}
@@ -105,7 +105,7 @@ export default function WorkflowCard({
             onClick={() => onEdit(workflow)}
             disabled={isWorkflowRunning}
             title="Edit workflow"
-            className="hover:cursor-pointer  rounded-lg p-2 text-[#9299AA] transition-colors hover:bg-[#252B38] hover:text-[#A99FFF] disabled:cursor-not-allowed disabled:opacity-30"
+            className="cursor-pointer rounded-lg p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-primary disabled:cursor-not-allowed disabled:opacity-30"
           >
             <Pencil size={16} />
           </button>
@@ -114,7 +114,7 @@ export default function WorkflowCard({
             onClick={() => onDuplicate(workflow)}
             disabled={isWorkflowRunning}
             title="Duplicate workflow"
-            className="hover:cursor-pointer  rounded-lg p-2 text-[#9299AA] transition-colors hover:bg-[#252B38] hover:text-[#A99FFF] disabled:opacity-30"
+            className="cursor-pointer rounded-lg p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-primary disabled:cursor-not-allowed disabled:opacity-30"
           >
             <Copy size={16} />
           </button>
@@ -123,7 +123,7 @@ export default function WorkflowCard({
             onClick={() => onDelete(workflow.id)}
             disabled={isWorkflowRunning}
             title="Delete workflow"
-            className="hover:cursor-pointer rounded-lg p-2 text-[#9299AA] transition-colors hover:bg-red-500/10 hover:text-red-400 disabled:opacity-30"
+            className="hover:cursor-pointer rounded-lg p-2 text-muted-foreground transition-colors hover:bg-red-500/10 hover:text-red-400 disabled:opacity-30"
           >
             <Trash2 size={16} />
           </button>
@@ -131,7 +131,7 @@ export default function WorkflowCard({
       </div>
 
       {isExpanded && (
-        <div className="border-t border-[#252B38] p-5">
+       <div className="border-t border-border p-5">
           <WorkflowTaskSection title={workflow.taskTitle} />
 
           <WorkflowAgentSequence
@@ -146,7 +146,7 @@ export default function WorkflowCard({
           />
 
           {isWorkflowRunning && (
-            <div className="mt-3 flex items-center gap-2 text-xs text-blue-300">
+           <div className="mt-3 flex items-center gap-2 text-xs text-primary">
               <Lock size={13} />
               Workflow is running. Editing is disabled.
             </div>

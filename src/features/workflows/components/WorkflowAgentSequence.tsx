@@ -50,9 +50,9 @@ export default function WorkflowAgentSequence({
 
       <div className="flex items-stretch gap-3 overflow-x-auto pb-3">
         {assignments.map((assignment, index) => {
-        const result = execution?.results.find(
-  (item) => item.agent_id === assignment.agentId
-);
+          const result = execution?.results.find(
+            (item) => item.agent_id === assignment.agentId
+          );
 
           const agentStatus =
             result?.status === "in_progress"
@@ -85,24 +85,24 @@ export default function WorkflowAgentSequence({
                   <WorkflowStatusBadge status={agentStatus} />
                 </div>
 
-              
-               
+
+
 
                 <div className="mt-4 flex items-center justify-end border-t border-white/10 pt-3">
-                 {output && (
-                  <button
-                    onClick={() =>
-                      setSelectedOutput({
-                        agentName: assignment.agentName,
-                        output,
-                      })
-                    }
-                    className=" hover:cursor-pointer flex items-center gap-2 p-2 text-xs text-[#A99FFF] hover:text-white transition-colors"
-                  >
-                    <FileText size={16} />
-                   
-                  </button>
-                )}
+                  {output && (
+                    <button
+                      onClick={() =>
+                        setSelectedOutput({
+                          agentName: assignment.agentName,
+                          output,
+                        })
+                      }
+                      className=" hover:cursor-pointer flex items-center gap-2 p-2 text-xs text-[#A99FFF] hover:text-white transition-colors"
+                    >
+                      <FileText size={16} />
+
+                    </button>
+                  )}
                   <button
                     onClick={() => onEditAgent(workflowId, assignment)}
                     disabled={isRunning}
