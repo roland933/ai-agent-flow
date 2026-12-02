@@ -7,12 +7,9 @@ import { TableToolbar } from "@/features/ui/table/TableToolbar";
 import { FilterBox } from "@/features/ui/filter-box/FilterBox";
 import { SearchInput } from "@/features/ui/input/SearchInput";
 import Select from "@/features/ui/select/Select";
-import { Button } from "@/features/ui/button/Button";
 
 import { getTaskColumns } from "@/features/tasks/columns/taskColumns";
-import CreateTaskDialog from "@/features/tasks/components/CreateTaskDialog";
-import EditTaskDialog from "../components/EditTaskDialog";
-import { DeleteTaskDialog } from "../components/DeleteTaskDialog";
+
 import { TaskStatuses } from "../consts/taskConsts";
 import { useTasks } from "../hooks/useTasks";
 import AgentSelect from "@/components/common/ui/AgentSelect";
@@ -20,23 +17,14 @@ import { AssignAgentDialog } from "../components/AssignAgentDialog";
 import { useState } from "react";
 import type { Task } from "../types/task";
 import { AgentAssignmentsDialog } from "../components/AgentAssignmentsDialog";
-import { RunWorkflowDialog } from "../components/RunWorkflowDialog";
 import { useAllAgentAssignmentsQuery } from "../hooks/useAgentAssignmentsQuery";
 import { useTasksQuery } from "@/features/tasks/hooks/useTasksQuery";
 
 export default function TasksPage() {
   const { isLoading, isError, error } = useTasksQuery();
   const {
-    task,
     selectedTask,
     deleteTask,
-    handleDeleteConfirm,
-    handleEditDialogChange,
-    editDialogOpen,
-    deleteDialogOpen,
-    setDeleteDialogOpen,
-    setCreateDialogOpen,
-    createDialogOpen,
     filteredTasks,
     search,
     setSearch,
@@ -51,12 +39,7 @@ export default function TasksPage() {
     selectedTaskForAssignment,
     handleAssignAgent,
     handleRunTask,
-    handleRunConfirm,
-    runDialogOpen,
-    setRunDialogOpen,
-    runTaskMutation,
-    workflowStatus,
-    isWorkflowStatusLoading,
+
   } = useTasks();
 
   const [assignmentsDialogOpen, setAssignmentsDialogOpen] = useState<boolean>(false);

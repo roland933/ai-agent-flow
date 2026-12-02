@@ -34,22 +34,22 @@ const outputFormats: {
   label: string;
   description: string;
 }[] = [
-  {
-    value: "markdown",
-    label: "Markdown",
-    description: "Formatted document",
-  },
-  {
-    value: "json",
-    label: "JSON",
-    description: "Structured data",
-  },
-  {
-    value: "text",
-    label: "Plain text",
-    description: "Simple text output",
-  },
-];
+    {
+      value: "markdown",
+      label: "Markdown",
+      description: "Formatted document",
+    },
+    {
+      value: "json",
+      label: "JSON",
+      description: "Structured data",
+    },
+    {
+      value: "text",
+      label: "Plain text",
+      description: "Simple text output",
+    },
+  ];
 
 
 
@@ -133,8 +133,8 @@ export default function EditWorkflowDialog({
     <Dialog
       open={open}
       onOpenChange={onOpenChange}
-      title="Edit workflow"
-      description="Update your workflow configuration."
+      title="Edit Workshop Operation"
+      description="Update your workshop operation."
       size="7xl"
       footer={
         <Button
@@ -151,10 +151,10 @@ export default function EditWorkflowDialog({
       >
         <TabsList className="mb-4 w-full">
           <TabsTrigger value="general" className="hover:cursor-pointer">
-            General
+            General Settings
           </TabsTrigger>
           <TabsTrigger value="agents" className="hover:cursor-pointer">
-            Agents
+            Workshop Crew
           </TabsTrigger>
         </TabsList>
 
@@ -163,19 +163,19 @@ export default function EditWorkflowDialog({
             {/* GENERAL */}
             <section className="space-y-4">
               <div>
-                <h3 className="text-base font-semibold text-white">
-                  General
+                <h3 className="text-base font-semibold text-foreground">
+                  General Settings
                 </h3>
-                <p className="mt-1 text-sm text-slate-400">
-                  Basic information about your workflow.
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Basic information about this workshop operation.
                 </p>
               </div>
 
               <FormField
-                label="Workflow name"
+                label="Operation name"
                 value={name}
                 onChange={handleChangeName}
-                placeholder="e.g. Content research workflow"
+                placeholder="e.g. Christmas gift research"
                 required
               />
 
@@ -183,7 +183,7 @@ export default function EditWorkflowDialog({
                 label="Description"
                 value={description}
                 onChange={setDescription}
-                placeholder="Describe what this workflow does..."
+                placeholder="Describe what this operation does..."
                 multiline
                 rows={3}
               />
@@ -195,16 +195,16 @@ export default function EditWorkflowDialog({
               </div>
             )}
 
-            <div className="border-t border-slate-800" />
+            <div className="border-t border-border" />
 
             {/* TASK */}
             <section className="space-y-4">
               <div>
-                <h3 className="text-base font-semibold text-white">
-                  Task
+                <h3 className="text-base font-semibold text-foreground">
+                  Workshop Task
                 </h3>
-                <p className="mt-1 text-sm text-slate-400">
-                  Define the task shared by all assigned agents.
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Define the task shared by all assigned workers.
                 </p>
               </div>
 
@@ -212,7 +212,7 @@ export default function EditWorkflowDialog({
                 label="Task title"
                 value={taskTitle}
                 onChange={setTaskTitle}
-                placeholder="e.g. Research a topic"
+                placeholder="e.g. Prepare Christmas gift ideas"
                 required
               />
 
@@ -226,16 +226,16 @@ export default function EditWorkflowDialog({
               />
             </section>
 
-            <div className="border-t border-slate-800" />
+            <div className="border-t border-border" />
 
             {/* OUTPUT */}
             <section className="space-y-4">
               <div>
-                <h3 className="text-base font-semibold text-white">
-                  Output
+                <h3 className="text-base font-semibold text-foreground">
+                  Delivery Report
                 </h3>
-                <p className="mt-1 text-sm text-slate-400">
-                  Configure the expected final result.
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Configure the expected final delivery.
                 </p>
               </div>
 
@@ -249,8 +249,8 @@ export default function EditWorkflowDialog({
               />
 
               <div className="flex flex-col gap-3">
-                <label className="text-sm font-medium text-slate-200">
-                  Output format
+                <label className="text-sm font-medium text-foreground">
+                  Delivery format
                 </label>
 
                 <div className="grid grid-cols-3 gap-3">
@@ -262,37 +262,34 @@ export default function EditWorkflowDialog({
                         key={format.value}
                         type="button"
                         onClick={() => setOutputFormat(format.value)}
-                        className={`hover:cursor-pointer rounded-xl border p-4 text-left transition-all ${
-                          isSelected
-                            ? "border-purple-500 bg-purple-500/10"
-                            : "border-slate-700 bg-[#121621] hover:border-slate-500"
-                        }`}
+                        className={`cursor-pointer rounded-xl border p-4 text-left transition-all ${isSelected
+                            ? "border-primary bg-primary/10"
+                            : "border-border bg-card hover:border-primary/50"
+                          }`}
                       >
                         <div className="mb-3 flex items-center justify-between">
                           <span
-                            className={`text-sm font-medium ${
-                              isSelected
-                                ? "text-purple-300"
-                                : "text-slate-200"
-                            }`}
+                            className={`cursor-pointer rounded-xl border p-4 text-left transition-all ${isSelected
+                                ? "border-primary bg-primary/10"
+                                : "border-border bg-card hover:border-primary/50"
+                              }`}
                           >
                             {format.label}
                           </span>
 
                           <span
-                            className={`flex size-4 items-center justify-center rounded-full border ${
-                              isSelected
-                                ? "border-purple-500"
-                                : "border-slate-500"
-                            }`}
+                            className={`cursor-pointer rounded-xl border p-4 text-left transition-all ${isSelected
+                                ? "border-primary bg-primary/10"
+                                : "border-border bg-card hover:border-primary/50"
+                              }`}
                           >
                             {isSelected && (
-                              <span className="size-2 rounded-full bg-purple-500" />
+                              <span className="size-2 rounded-full bg-primary" />
                             )}
                           </span>
                         </div>
 
-                        <p className="text-xs text-slate-400">
+                        <p className="text-xs text-muted-foreground">
                           {format.description}
                         </p>
                       </button>

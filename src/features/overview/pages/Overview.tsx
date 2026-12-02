@@ -1,5 +1,5 @@
 
-import { useState,useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   GitBranch,
   Plus,
@@ -55,61 +55,61 @@ export default function Overview() {
   } = useWorkflowPagination(workflows);
 
 
-const {
-  handleCreateWorkflow,
-  handleDuplicate,
-  handleDelete,
-  updateError,
-  isUpdating,
-  isCreating,
-  createError,
-  handleUpdateWorkflow,
-} = useWorkflowActions({
-  setWorkflows,
-  setExpandedIds,
-  setCurrentPage,
-});
+  const {
+    handleCreateWorkflow,
+    handleDuplicate,
+    handleDelete,
+    updateError,
+    isUpdating,
+    isCreating,
+    createError,
+    handleUpdateWorkflow,
+  } = useWorkflowActions({
+    setWorkflows,
+    setExpandedIds,
+    setCurrentPage,
+  });
 
 
- const {
-  assignmentModalOpen,
-  setAssignmentModalOpen,
-  editingAssignment,
-  setEditingAssignment,
-  openEditAssignmentModal,
-  openAddAssignmentModal,
-  handleSaveAssignment,
-  handleDeleteAgent,
-} = useWorkflowAgents({
-  workflows,
-  onUpdateWorkflow: handleUpdateWorkflow,
-});
+  const {
+    assignmentModalOpen,
+    setAssignmentModalOpen,
+    editingAssignment,
+    setEditingAssignment,
+    openEditAssignmentModal,
+    openAddAssignmentModal,
+    handleSaveAssignment,
+    handleDeleteAgent,
+  } = useWorkflowAgents({
+    workflows,
+    onUpdateWorkflow: handleUpdateWorkflow,
+  });
 
-const {
-  editWorkflowDialogOpen,
-  editingWorkflowData,
-  taskDialogOpen,
-  editingTaskWorkflowId,
-  openEditWorkflow,
-  handleSaveWorkflow,
-  handleSaveWorkflowTask,
-  closeEditWorkflow,
-  closeEditTask,
-} = useWorkflowEditor({
-  setWorkflows,
-  onUpdateWorkflow: handleUpdateWorkflow,
-});
+  const {
+    editWorkflowDialogOpen,
+    editingWorkflowData,
+    taskDialogOpen,
+    editingTaskWorkflowId,
+    openEditWorkflow,
+    handleSaveWorkflow,
+    handleSaveWorkflowTask,
+    closeEditWorkflow,
+    closeEditTask,
+  } = useWorkflowEditor({
+    setWorkflows,
+    onUpdateWorkflow: handleUpdateWorkflow,
+  });
 
 
-const {
-  handleRun,
-  activeTaskId,
-  execution,
-  isPolling,
-  activeWorkflowId,
-  isError:IsRunnerError,
-  error: executionError,
-} = useWorkflowRunner();
+  const {
+    handleRun,
+    activeTaskId,
+    execution,
+    isPolling,
+    activeWorkflowId,
+    isError: IsRunnerError,
+    error: executionError,
+  } = useWorkflowRunner();
 
 
   const toggleExpanded = (id: number) => {
@@ -153,21 +153,21 @@ const {
       <section className="mt-12">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-semibold text-[#F1F2F7] uppercase">My workflows</h2>
-            <p className="mt-1 text-md text-[#9299AA]">
-              Manage and reuse your workflow templates.
+            <h2 className="text-2xl font-semibold text-foreground uppercase">
+              Workshop Operations
+            </h2>
+            <p className="mt-1 text-md text-muted-foreground">
+              Manage Santa's workshop operations.
             </p>
           </div>
 
           <button
             onClick={() => setCreateWorkflowDialogOpen(true)}
-            className="hover:cursor-pointer flex items-center  rounded-xl bg-[#8B7CF6] hover:bg-[#7969E8] px-4 py-2.5 text-sm font-medium text-white transition-colors "
+            className="flex cursor-pointer items-center rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90"
           >
             <Plus size={19} />
-         
           </button>
         </div>
-
 
         <CreateWorkflowDialog
           open={createWorkflowDialogOpen}
@@ -179,19 +179,19 @@ const {
               await handleCreateWorkflow(data);
               setCreateWorkflowDialogOpen(false);
             } catch {
-             
+
             }
           }}
         />
 
-       <EditWorkflowDialog
-        open={editWorkflowDialogOpen}
-        onOpenChange={closeEditWorkflow}
-        workflow={editingWorkflowData}
-        onSubmit={handleSaveWorkflow}
-        isSubmitting={isUpdating}
-        error={updateError?.message ?? null}
-      />
+        <EditWorkflowDialog
+          open={editWorkflowDialogOpen}
+          onOpenChange={closeEditWorkflow}
+          workflow={editingWorkflowData}
+          onSubmit={handleSaveWorkflow}
+          isSubmitting={isUpdating}
+          error={updateError?.message ?? null}
+        />
 
         <div className="space-y-4">
           {isLoading ? (
@@ -218,7 +218,7 @@ const {
                   key={workflow.id}
                   workflow={workflow}
                   isExpanded={expandedIds.includes(workflow.id)}
-  
+
                   maxAgents={WORKFLOW_CONFIG.MAX_AGENTS}
                   onToggle={toggleExpanded}
                   onRun={handleRun}
@@ -228,9 +228,9 @@ const {
                   onEditAgent={openEditAssignmentModal}
                   onDeleteAgent={handleDeleteAgent}
                   onAddAgent={openAddAssignmentModal}
-                   execution={
-    activeWorkflowId === workflow.id ? execution ?? null : null
-  }
+                  execution={
+                    activeWorkflowId === workflow.id ? execution ?? null : null
+                  }
                 />
               ))}
 

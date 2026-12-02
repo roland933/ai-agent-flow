@@ -16,10 +16,10 @@ type ButtonProps = {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    " bg-[#8B7CF6] hover:bg-[#7969E8] text-slate-200",
+    "border-primary/30 bg-primary text-primary-foreground hover:bg-primary/90",
 
   secondary:
-    "border-white/[0.10] bg-white/[0.04] text-slate-300 hover:border-white/[0.16] hover:bg-white/[0.08] hover:text-slate-100",
+    "border-border bg-card text-muted-foreground hover:border-primary/40 hover:bg-accent hover:text-foreground",
 
   danger:
     "border-rose-400/20 bg-rose-400/10 text-rose-300 hover:border-rose-400/30 hover:bg-rose-400/[0.16] hover:text-rose-200",

@@ -92,12 +92,12 @@ export default function AgentsPage() {
   return (
     <DashboardLayout>
       <HeaderLayout
-        title="Agents"
+        title="Workers"
         icon={<Bot  />}
         subTitle="Manage and configure your AI agents."
       >
        <Button
-          title="Create Agent"
+          title="Create worker"
           icon={<Plus size={17} />}
           onClick={() => setCreateOpen(true)}
         />

@@ -65,7 +65,7 @@ export function AgentOutputPreviewDialog({
         <Dialog
             open={open}
             onOpenChange={onOpenChange}
-            title="Output Preview"
+           title="Delivery Report"
             description={`${agentName} · ${assignmentTitle}`}
             size="xl"
         >
@@ -73,14 +73,14 @@ export function AgentOutputPreviewDialog({
 
             <Button
                 variant="secondary"
-                title="  Download PDF"
+                  title="Download Delivery Report"
                 icon={<Download size={16} />}
                 onClick={handleDownloadPDF}
                 />
   
  
 </div>
-            <div className="max-h-[70vh] overflow-y-auto rounded-lg bg-slate-100 p-6 sm:p-10"  >
+          <div className="max-h-[70vh] overflow-y-auto rounded-lg border border-border bg-slate-100 p-6 sm:p-10">
                 <article
                     ref={contentRef}
                     className="

@@ -1,11 +1,10 @@
 
-import { Trash2, UserPlus, Play } from "lucide-react";
-
 import type { DataTableColumn } from "@/features/ui/table/types/data-table";
 import type { Task } from "../types/task";
 import { TableActions } from "@/features/ui/table/TableActions";
 import StatusBadge from "@/features/ui/status/StatusBadge";
 import { AssignedAgentsCell } from "../components/AssignedAgentsCell";
+
 type TaskColumnActions = {
   onDeleteTask: (task: Task) => void;
   onAssignAgent: (task: Task) => void;
@@ -19,9 +18,8 @@ export function getTaskColumns({
   onAssignAgent,
   handleOpenAssignments,
   onRunTask,
-  hasAssignments
+  hasAssignments,
 }: TaskColumnActions): DataTableColumn<Task>[] {
-
   return [
     {
       key: "id",
@@ -29,11 +27,9 @@ export function getTaskColumns({
       cell: (task) => (
         <TableActions
           actions={[
-     
-
+            // A jelenlegi action konfiguráció helye
           ]}
         />
-
       ),
     },
     {
@@ -41,8 +37,8 @@ export function getTaskColumns({
       header: "Task",
       cell: (task) => (
         <div>
-          <p className="font-medium text-slate-200">{task.title}</p>
-          <p className="mt-1 max-w-md text-xs text-slate-500">
+          <p className="font-medium text-card-foreground">{task.title}</p>
+          <p className="mt-1 max-w-md text-xs text-muted-foreground">
             {task.description}
           </p>
         </div>
@@ -52,20 +48,16 @@ export function getTaskColumns({
       key: "agentId",
       header: "Assigned Agents",
       cell: (task) => (
-        <AssignedAgentsCell task={task} handleOpenAssignments={handleOpenAssignments} />
+        <AssignedAgentsCell
+          task={task}
+          handleOpenAssignments={handleOpenAssignments}
+        />
       ),
     },
     {
       key: "status",
       header: "Status",
-      cell: (task) => {
-        return (
-          <StatusBadge status={task.status} />
-
-        );
-      },
+      cell: (task) => <StatusBadge status={task.status} />,
     },
-
-
   ];
 }

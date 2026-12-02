@@ -7,9 +7,9 @@ import {
 import { NavLink } from "react-router-dom";
 
 const navigation = [
-  { label: "Overview", icon: LayoutDashboard, path: "/" },
-  { label: "Agents", icon: Bot, path: "/agents" },
-  { label: "Tasks", icon: ClipboardList, path: "/tasks" },
+  { label: "Workshop Overview", icon: LayoutDashboard, path: "/" },
+  { label: "Crew", icon: Bot, path: "/agents" },
+  { label: " Tasks", icon: ClipboardList, path: "/tasks" },
 ];
 
 const linkClasses = ({ isActive }: { isActive: boolean }) =>
@@ -29,7 +29,7 @@ export default function AppSidebar() {
 
         <div>
          <h1 className="font-semibold tracking-tight text-sidebar-foreground">
-            AgentFlow
+          Santa's Workshop
           </h1>
           <p className="text-xs text-muted-foreground">AI Workflow Platform</p>
         </div>

@@ -26,8 +26,8 @@ const sizeStyles: Record<DialogSize, string> = {
   md: "!max-w-xl",
   lg: "!max-w-2xl",
   xl: "!max-w-4xl",
- "2xl": "!max-w-6xl",
- "7xl": "!max-w-7xl",
+  "2xl": "!max-w-6xl",
+  "7xl": "!max-w-7xl",
 };
 
 export function Dialog({
@@ -42,15 +42,15 @@ export function Dialog({
   return (
     <ShadcnDialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className={`!w-[calc(100%-2rem)] ${sizeStyles[size]} max-h-[90vh] overflow-y-auto rounded-2xl border border-white/[0.10] bg-[#0B0D12] p-6 text-slate-100 shadow-2xl shadow-black/30 sm:p-8`}
+        className={`!w-[calc(100%-2rem)] ${sizeStyles[size]} max-h-[90vh] overflow-y-auto rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-2xl shadow-black/30 sm:p-8`}
       >
         <DialogHeader className="mb-2 space-y-2">
-          <DialogTitle className="text-xl font-semibold tracking-tight text-slate-100">
+          <DialogTitle className="text-xl font-semibold tracking-tight text-foreground">
             {title}
           </DialogTitle>
 
           {description && (
-            <DialogDescription className="text-sm leading-relaxed text-slate-400">
+            <DialogDescription className="text-sm leading-relaxed text-muted-foreground">
               {description}
             </DialogDescription>
           )}
@@ -61,7 +61,7 @@ export function Dialog({
         </div>
 
         {footer && (
-          <DialogFooter className="mt-6 gap-2 border-t border-white/[0.08] pt-5">
+          <DialogFooter className="mt-6 gap-2 border-t border-border pt-5">
             {footer}
           </DialogFooter>
         )}

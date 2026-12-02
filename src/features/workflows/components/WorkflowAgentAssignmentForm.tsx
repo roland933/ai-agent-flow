@@ -18,16 +18,16 @@ export default function WorkflowAgentAssignmentForm({
 }: WorkflowAgentAssignmentFormProps) {
 
 
-const {
-  data: agents = [],
-  isLoading,
-  isError,
-} = useAgents();
+  const {
+    data: agents = [],
+    isLoading,
+    isError,
+  } = useAgents();
 
 
-const selectedAgentIds = [...assignments]
-  .sort((a, b) => a.sequence - b.sequence)
-  .map((assignment) => assignment.agentId);
+  const selectedAgentIds = [...assignments]
+    .sort((a, b) => a.sequence - b.sequence)
+    .map((assignment) => assignment.agentId);
 
   const handleAgentChange = (agentIds: number[]) => {
     const updatedAssignments = agentIds.map((agentId, index) => {
@@ -105,40 +105,38 @@ const selectedAgentIds = [...assignments]
   };
 
   if (isLoading) {
-  return (
-    <div className="flex min-h-[200px] items-center justify-center">
-      <p className="text-sm text-slate-400">
-        Loading agents...
+    return (
+      <p className="text-sm text-muted-foreground">
+        Loading workshop crew...
       </p>
-    </div>
-  );
-}
+    );
+  }
 
-if (isError) {
-  return (
-    <div className="rounded-lg border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-400">
-      Failed to load agents. Please try again.
-    </div>
-  );
-}
+  if (isError) {
+    return (
+      <div className="rounded-lg border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-400">
+        Failed to load crews. Please try again.
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-8">
-      {/* AGENT SELECTION */}
+
       <section className="space-y-4">
         <div>
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-semibold text-white">
-              Select agents
+            <h3 className="text-base font-semibold text-foreground">
+              Select workshop crew
             </h3>
 
-            <span className="text-sm text-slate-400">
+            <span className="text-sm text-muted-foreground">
               {assignments.length} / {WORKFLOW_CONFIG.MAX_AGENTS}
             </span>
           </div>
 
-          <p className="mt-1 text-sm text-slate-400">
-            Choose the agents that will participate in this workflow.
+          <p className="mt-1 text-sm text-muted-foreground">
+            Choose the workers that will participate in this operation.
           </p>
         </div>
 
@@ -154,12 +152,12 @@ if (isError) {
       {assignments.length > 0 && (
         <section className="space-y-4">
           <div>
-            <h3 className="text-base font-semibold text-white">
-              Agent configuration
+            <h3 className="text-base font-semibold text-foreground">
+              Worker configuration
             </h3>
 
-            <p className="mt-1 text-sm text-slate-400">
-              Define individual instructions and execution order.
+            <p className="mt-1 text-sm text-muted-foreground">
+              Define individual instructions and production order.
             </p>
           </div>
 
@@ -173,22 +171,21 @@ if (isError) {
             return (
               <div
                 key={assignment.agentId}
-                className="rounded-xl border border-white/10 bg-[#121621] p-5"
+                className="rounded-xl border border-border bg-card p-5"
               >
                 {/* HEADER */}
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <span className="flex size-9 items-center justify-center rounded-lg bg-purple-500/10 text-sm font-semibold text-purple-300">
+                    <span className="flex size-9 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-sm font-semibold text-primary">
                       {index + 1}
                     </span>
 
                     <div>
-                      <h4 className="font-semibold text-slate-100">
+                      <h4 className="font-semibold text-card-foreground">
                         {agent.name}
                       </h4>
-
-                      <p className="text-xs text-slate-400">
-                        Execution order: {assignment.sequence}
+                      <p className="text-xs text-muted-foreground">
+                        Production order: {assignment.sequence}
                       </p>
                     </div>
                   </div>
@@ -200,7 +197,7 @@ if (isError) {
                       onClick={() =>
                         handleMove(assignment.agentId, -1)
                       }
-                      className="rounded-md p-2 text-slate-400 transition-colors hover:bg-white/5 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+                      className="rounded-md p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-primary disabled:cursor-not-allowed disabled:opacity-30"
                       title="Move up"
                     >
                       <ArrowUp size={17} />
@@ -212,7 +209,7 @@ if (isError) {
                       onClick={() =>
                         handleMove(assignment.agentId, 1)
                       }
-                      className="rounded-md p-2 text-slate-400 transition-colors hover:bg-white/5 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+                      className="rounded-md p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-primary disabled:cursor-not-allowed disabled:opacity-30"
                       title="Move down"
                     >
                       <ArrowDown size={17} />
@@ -231,8 +228,8 @@ if (isError) {
 
                 {/* INSTRUCTIONS */}
                 <div className="mt-5 space-y-2">
-                  <label className="text-sm font-medium text-slate-200">
-                    Agent instructions
+                  <label className="text-sm font-medium text-foreground">
+                    Worker instructions
                   </label>
 
                   <textarea
@@ -243,14 +240,13 @@ if (isError) {
                         event.target.value
                       )
                     }
-                    placeholder={`Describe what ${agent.name} should do in this workflow...`}
+                    placeholder={`Describe what ${agent.name} should do in this operation...`}
                     rows={8}
-                    className="min-h-[200px] w-full resize-y rounded-lg border border-[#303747] bg-[#121621] px-4 py-3 text-sm leading-relaxed text-white placeholder:text-slate-500 outline-none transition-colors focus:border-purple-500"
+                    className="min-h-[200px] w-full resize-y rounded-lg border border-border bg-background px-4 py-3 text-sm leading-relaxed text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-primary"
                   />
 
-                  <p className="text-xs text-slate-500">
-                    These instructions define the specific responsibilities
-                    of this agent.
+                  <p className="text-xs text-muted-foreground">
+                    These instructions define the specific responsibilities of this worker.
                   </p>
                 </div>
               </div>
@@ -260,9 +256,9 @@ if (isError) {
       )}
 
       {assignments.length === 0 && (
-        <div className="flex min-h-[160px] items-center justify-center rounded-xl border border-dashed border-white/10">
-          <p className="text-sm text-slate-500">
-            Select at least one agent to configure your workflow.
+        <div className="flex min-h-[160px] items-center justify-center rounded-xl border border-dashed border-border">
+          <p className="text-sm text-muted-foreground">
+            Select at least one worker to configure your operation.
           </p>
         </div>
       )}

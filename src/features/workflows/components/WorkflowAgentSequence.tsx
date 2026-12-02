@@ -39,12 +39,12 @@ export default function WorkflowAgentSequence({
   return (
     <>
       <div className="mb-3 flex items-center justify-between">
-        <h4 className="text-xs font-semibold uppercase tracking-wider text-[#9299AA]">
-          Agent sequence
+      <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          Production Line
         </h4>
 
-        <span className="text-xs text-[#9299AA]">
-          {assignments.length} / {maxAgents} agents
+        <span className="text-xs text-muted-foreground">
+          {assignments.length} / {maxAgents} workers
         </span>
       </div>
 
@@ -69,7 +69,7 @@ export default function WorkflowAgentSequence({
               key={assignment.id}
               className="flex shrink-0 items-center gap-3"
             >
-              <div className="w-[230px] rounded-xl border p-4 transition-colors">
+           <div className="w-[230px] rounded-xl border border-border bg-card p-4 transition-colors">
                 <div className="mb-3 flex items-center justify-between">
                   <span className="text-[11px] font-semibold uppercase tracking-wider opacity-80">
                     {String(index + 1).padStart(2, "0")}
@@ -77,7 +77,7 @@ export default function WorkflowAgentSequence({
                   <Bot size={17} />
                 </div>
 
-                <h4 className="truncate text-sm font-semibold text-[#F1F2F7]">
+               <h4 className="truncate text-sm font-semibold text-card-foreground">
                   {assignment.agentName}
                 </h4>
 
@@ -88,7 +88,7 @@ export default function WorkflowAgentSequence({
 
 
 
-                <div className="mt-4 flex items-center justify-end border-t border-white/10 pt-3">
+             <div className="mt-4 flex items-center justify-end border-t border-border pt-3">
                   {output && (
                     <button
                       onClick={() =>
@@ -97,7 +97,7 @@ export default function WorkflowAgentSequence({
                           output,
                         })
                       }
-                      className=" hover:cursor-pointer flex items-center gap-2 p-2 text-xs text-[#A99FFF] hover:text-white transition-colors"
+                     className="flex cursor-pointer items-center gap-2 p-2 text-xs text-primary transition-colors hover:text-foreground"
                     >
                       <FileText size={16} />
 
@@ -111,20 +111,18 @@ export default function WorkflowAgentSequence({
                         ? "Edit instructions"
                         : "Add instructions"
                     }
-                    className="hover:cursor-pointer rounded-lg p-2 text-current transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
+                  className="cursor-pointer rounded-lg p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-primary disabled:cursor-not-allowed disabled:opacity-30"
                   >
-                    {assignment.agentId ? (
+                   
                       <Pencil size={16} />
-                    ) : (
-                      <Plus size={17} />
-                    )}
+                   
                   </button>
 
                   <button
                     onClick={() => onDeleteAgent(workflowId, assignment.id)}
                     disabled={isRunning}
                     title="Remove agent"
-                    className="rounded-lg p-2 text-current transition-colors hover:bg-red-500/10 hover:text-red-400 disabled:cursor-not-allowed disabled:opacity-30"
+                    className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-red-500/10 hover:text-red-400 disabled:cursor-not-allowed disabled:opacity-30"
                   >
                     <Trash2 size={16} />
                   </button>
@@ -134,7 +132,7 @@ export default function WorkflowAgentSequence({
               {index !== assignments.length - 1 && (
                 <ArrowRight
                   size={18}
-                  className="shrink-0 text-[#6F668F]"
+                 className="shrink-0 text-primary"
                 />
               )}
             </div>
@@ -146,18 +144,18 @@ export default function WorkflowAgentSequence({
             {assignments.length > 0 && (
               <ArrowRight
                 size={18}
-                className="shrink-0 self-center text-[#6F668F]"
+               className="shrink-0 text-primary self-center"
               />
             )}
 
             <button
               onClick={() => onAddAgent(workflowId)}
               disabled={isRunning}
-              className="hover:cursor-pointer flex min-h-[190px] w-[190px] shrink-0 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#655A91] bg-[#171626]/50 text-[#A99FFF] transition-colors hover:border-[#A99FFF] hover:bg-[#8B7CF6]/10 disabled:cursor-not-allowed disabled:opacity-30"
+             className="flex min-h-[190px] w-[190px] shrink-0 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-primary/40 bg-primary/5 text-primary transition-colors hover:border-primary hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-30"
             >
               <Plus size={24} />
-              <span className="text-sm font-medium">Add agent</span>
-              <span className="text-xs text-[#9299AA]">
+              <span className="text-sm font-medium">	Add Worker</span>
+             <span className="text-xs text-muted-foreground">
                 {maxAgents - assignments.length} slot(s) available
               </span>
             </button>

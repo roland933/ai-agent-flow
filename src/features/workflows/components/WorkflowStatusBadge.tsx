@@ -1,15 +1,15 @@
 import type { AgentStatus, TaskStatus } from "../types/workflow";
 
 const statusStyles: Record<AgentStatus, string> = {
-  idle: "border-[#8B7CF6]/30 bg-[#211D36] text-[#B4A5FF]",
-  pending: "border-[#414653] bg-[#252832] text-[#9299AA]",
+  idle: "border-primary/30 bg-primary/10 text-primary",
+  pending: "border-border bg-muted text-muted-foreground",
   running: "border-blue-400/40 bg-blue-500/15 text-blue-300",
   completed: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
   failed: "border-red-500/30 bg-red-500/10 text-red-400",
 };
 
 const taskStatusStyles: Record<TaskStatus, string> = {
-  draft: "border-[#8B7CF6]/30 bg-[#211D36] text-[#B4A5FF]",
+  draft: "border-primary/30 bg-primary/10 text-primary",
   running: "border-blue-400/40 bg-blue-500/15 text-blue-300",
   completed: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
   failed: "border-red-500/30 bg-red-500/10 text-red-400",

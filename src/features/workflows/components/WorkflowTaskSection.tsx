@@ -8,15 +8,15 @@ export default function WorkflowTaskSection({
   title,
 }: WorkflowTaskSectionProps) {
   return (
-    <div className="mb-5 rounded-xl border border-[#303444] bg-[#191E2A] p-4">
+    <div className="mb-5 rounded-xl border border-border bg-secondary/60 p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#9299AA]">
+       <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           <ClipboardList size={14} />
           Shared task
         </div>
       </div>
 
-      <p className="text-sm font-medium text-[#F1F2F7]">{title}</p>
+    <p className="text-sm font-medium text-card-foreground">{title}</p>
     </div>
   );
 }

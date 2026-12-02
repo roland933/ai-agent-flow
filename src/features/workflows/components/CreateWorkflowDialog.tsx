@@ -149,7 +149,7 @@ export default function CreateWorkflowDialog({
                             </div>
                         )}
 
-                        <div className="border-t border-slate-800" />
+                 <div className="border-t border-border" />
 
                         {/* TASK */}
                         <section className="space-y-4">
@@ -180,7 +180,7 @@ export default function CreateWorkflowDialog({
                             />
                         </section>
 
-                        <div className="border-t border-slate-800" />
+                       <div className="border-t border-border" />
 
                         {/* OUTPUT */}
                         <section className="space-y-4">
@@ -210,59 +210,56 @@ export default function CreateWorkflowDialog({
                                 rows={3}
                             />
 
-                            {/* OUTPUT FORMAT */}
-                            <div className="flex flex-col gap-3">
-                                <label className="text-sm font-medium text-slate-200">
-                                    Output format
-                                </label>
+                        
+                              <div className="flex flex-col gap-3">
+                <label className="text-sm font-medium text-foreground">
+                  Delivery format
+                </label>
 
-                                <div className="grid grid-cols-3 gap-3">
-                                    {outputFormats.map((format) => {
-                                        const isSelected =
-                                            outputFormat === format.value;
+                <div className="grid grid-cols-3 gap-3">
+                  {outputFormats.map((format) => {
+                    const isSelected = outputFormat === format.value;
 
-                                        return (
-                                            <button
-                                                key={format.value}
-                                                type="button"
-                                                onClick={() =>
-                                                    setOutputFormat(format.value)
-                                                }
-                                                className={`hover:cursor-pointer rounded-xl border p-4 text-left transition-all ${isSelected
-                                                    ? "border-purple-500 bg-purple-500/10"
-                                                    : "border-slate-700 bg-[#121621] hover:border-slate-500"
-                                                    }`}
-                                            >
-                                                <div className="mb-3 flex items-center justify-between">
-                                                    <span
-                                                        className={`text-sm font-medium ${isSelected
-                                                            ? "text-purple-300"
-                                                            : "text-slate-200"
-                                                            }`}
-                                                    >
-                                                        {format.label}
-                                                    </span>
+                    return (
+                      <button
+                        key={format.value}
+                        type="button"
+                        onClick={() => setOutputFormat(format.value)}
+                        className={`cursor-pointer rounded-xl border p-4 text-left transition-all ${isSelected
+                            ? "border-primary bg-primary/10"
+                            : "border-border bg-card hover:border-primary/50"
+                          }`}
+                      >
+                        <div className="mb-3 flex items-center justify-between">
+                          <span
+                            className={`cursor-pointer rounded-xl border p-4 text-left transition-all ${isSelected
+                                ? "border-primary bg-primary/10"
+                                : "border-border bg-card hover:border-primary/50"
+                              }`}
+                          >
+                            {format.label}
+                          </span>
 
-                                                    <span
-                                                        className={`flex size-4 items-center justify-center rounded-full border ${isSelected
-                                                            ? "border-purple-500"
-                                                            : "border-slate-500"
-                                                            }`}
-                                                    >
-                                                        {isSelected && (
-                                                            <span className="size-2 rounded-full bg-purple-500" />
-                                                        )}
-                                                    </span>
-                                                </div>
+                          <span
+                            className={`cursor-pointer rounded-xl border p-4 text-left transition-all ${isSelected
+                                ? "border-primary bg-primary/10"
+                                : "border-border bg-card hover:border-primary/50"
+                              }`}
+                          >
+                            {isSelected && (
+                              <span className="size-2 rounded-full bg-primary" />
+                            )}
+                          </span>
+                        </div>
 
-                                                <p className="text-xs text-slate-400">
-                                                    {format.description}
-                                                </p>
-                                            </button>
-                                        );
-                                    })}
-                                </div>
-                            </div>
+                        <p className="text-xs text-muted-foreground">
+                          {format.description}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
                         </section>
                     </div>
                 </TabsContent>

@@ -1,11 +1,10 @@
 
-import {  useState } from "react";
+import { useState } from "react";
 import { Bot } from "lucide-react";
 import { useAgentStore } from "../store/agentStore";
 
 import { Dialog } from "@/features/ui/dialog/Dialog";
 import { FormInput } from "@/features/ui/form/FormInput";
-import { FormSelect } from "@/features/ui/form/FormSelect";
 import { FormTextarea } from "@/features/ui/form/FormTextarea";
 import { Button } from "@/features/ui/button/Button";
 import AgentTypeSelect from "@/components/common/ui/AgentTypeSelect";
@@ -15,8 +14,6 @@ type CreateAgentDialogProps = {
   open: boolean;
   onClose: () => void;
 };
-
-
 
 export default function CreateAgentDialog({
   open,
@@ -60,9 +57,9 @@ export default function CreateAgentDialog({
     <Dialog
       open={open}
       onOpenChange={handleOpenChange}
-      title="Create New Agent"
-      description="Configure your AI agent."
-      size="lg"
+      title="Add Workshop Worker"
+      description="Configure a new member of your workshop crew."
+      size="2xl"
       footer={
         <>
           <Button
@@ -72,7 +69,7 @@ export default function CreateAgentDialog({
           />
 
           <Button
-            title="Create Agent"
+            title="Add Worker"
             icon={<Bot size={16} />}
             type="submit"
             form="create-agent-form"
@@ -87,10 +84,10 @@ export default function CreateAgentDialog({
       >
         <FormInput
           id="agent-name"
-          label="Agent name"
+          label="Worker name"
           value={name}
           onChange={setName}
-          placeholder="e.g. Research Agent"
+          placeholder="e.g. Gift Research Worker"
           required
         />
 
@@ -99,7 +96,7 @@ export default function CreateAgentDialog({
           label="Description"
           value={description}
           onChange={setDescription}
-          placeholder="What should this agent do?"
+          placeholder="What should this worker do?"
           rows={3}
         />
 
@@ -107,7 +104,6 @@ export default function CreateAgentDialog({
           <AgentTypeSelect
             value={type}
             onChange={setType}
-           
           />
 
           <AgentModelSelect

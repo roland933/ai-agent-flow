@@ -1,20 +1,24 @@
-import { useState } from "react";
 
 import { useAgentAssignmentsQuery } from "../hooks/useAgentAssignmentsQuery";
-
 import type { Task } from "../types/task";
 
 type AssignedAgentsCellProps = {
   task: Task;
-  handleOpenAssignments: (task:Task) => void
+  handleOpenAssignments: (task: Task) => void;
 };
 
-export function AssignedAgentsCell({ task,handleOpenAssignments }: AssignedAgentsCellProps) {
-  const { data: assignments, isLoading, isError } =
-    useAgentAssignmentsQuery(task?.id);
+export function AssignedAgentsCell({
+  task,
+  handleOpenAssignments,
+}: AssignedAgentsCellProps) {
+  const {
+    data: assignments,
+    isLoading,
+    isError,
+  } = useAgentAssignmentsQuery(task?.id);
 
   if (isLoading) {
-    return <span className="text-slate-500">Loading...</span>;
+    return <span className="text-muted-foreground">Loading...</span>;
   }
 
   if (isError) {
@@ -24,22 +28,19 @@ export function AssignedAgentsCell({ task,handleOpenAssignments }: AssignedAgent
   const count = assignments?.length ?? 0;
 
   if (count === 0) {
-    return <span className="text-slate-500">Unassigned</span>;
+    return <span className="text-muted-foreground">Unassigned</span>;
   }
 
   return (
-    <>
-
     <button
       type="button"
       onClick={(event) => {
-            event.stopPropagation();
-            handleOpenAssignments(task);
-        }}
-      className="rounded-md bg-purple-500/10 px-3 py-1 text-sm font-medium text-purple-300 transition-colors hover:bg-purple-500/20"
+        event.stopPropagation();
+        handleOpenAssignments(task);
+      }}
+      className="rounded-md border border-primary/20 bg-primary/10 px-3 py-1 text-sm font-medium text-primary transition-colors hover:bg-primary/20"
     >
-      {count} {count === 1 ? "Agent" : "Agents"}
+      {count} {count === 1 ? "Worker" : "Workers"}
     </button>
-    </>
   );
 }

@@ -24,7 +24,7 @@ export default function DataTable<T>({
   return (
     <div
       className={[
-        "overflow-x-auto rounded-2xl  border-[#303444]/20 bg-[#121620] ",
+        "overflow-x-auto rounded-2xl border border-border bg-card",
         "shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]",
         className ?? "",
       ].join(" ")}
@@ -33,7 +33,7 @@ export default function DataTable<T>({
         <TableHeader>
           <TableRow
             className={[
-              "border-b border-[#303444]/20 hover:bg-transparent",
+              "border-b border-border hover:bg-transparent",
               headerClassName ?? "",
             ].join(" ")}
           >
@@ -41,7 +41,7 @@ export default function DataTable<T>({
               <TableHead
                 key={String(column.key)}
                 className={[
-                  "h-11 px-5 text-sm font-medium text-slate-200",
+                  "h-11 px-5 text-sm font-medium text-card-foreground",
                   column.className ?? "",
                 ].join(" ")}
               >
@@ -57,8 +57,8 @@ export default function DataTable<T>({
               key={getRowId(row)}
               onClick={() => onRowClick?.(row)}
               className={[
-                "border-b border-[#303444]/20 transition-colors",
-                "hover:bg-white/[0.035]",
+                "border-b border-border transition-colors",
+                "hover:bg-primary/5",
                 "last:border-b-0",
                 onRowClick ? "cursor-pointer" : "",
                 rowClassName ?? "",
@@ -68,7 +68,7 @@ export default function DataTable<T>({
                 <TableCell
                   key={String(column.key)}
                   className={[
-                    "px-5 py-3.5 text-sm text-slate-300",
+                    "px-5 py-3.5 text-sm text-muted-foreground",
                     cellClassName ?? "",
                     column.className ?? "",
                   ]
@@ -87,7 +87,7 @@ export default function DataTable<T>({
             <TableRow className="hover:bg-transparent">
               <TableCell
                 colSpan={columns.length}
-                className="h-24 text-center text-sm text-slate-500"
+                className="h-24 text-center text-sm text-muted-foreground"
               >
                 No results found.
               </TableCell>

@@ -24,12 +24,12 @@ export default function FormField({
     required = false,
     ...props
 }: FormFieldProps) {
-    const fieldClassName =
-        "w-full rounded-lg border border-[#303747] bg-[#121621] px-3 py-2.5 text-sm text-white placeholder:text-slate-500 outline-none transition-colors focus:border-purple-500";
+  const fieldClassName =
+  "w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary/30";
 
     return (
           <div className="flex flex-col gap-3">
-            <label className="text-sm font-medium text-slate-200">
+           <label className="text-sm font-medium text-foreground">
                 {label}
                 {required && <span className="ml-1 text-red-400">*</span>}
             </label>
