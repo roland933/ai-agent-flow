@@ -74,7 +74,7 @@ export interface AssignmentResultApi {
   assignment_id: number;
   agent_id: number;
   status: ExecutionStatus;
-  output: Record<string, unknown> | null;
+ output: AgentOutputApi | null;
 }
 
 export interface WorkflowExecutionApi {
@@ -83,3 +83,11 @@ export interface WorkflowExecutionApi {
   message: string;
   results: AssignmentResultApi[];
 }
+
+
+export interface AgentOutputApi {
+  agent_id: number;
+  result: string;
+  status: ExecutionStatus;
+}
+

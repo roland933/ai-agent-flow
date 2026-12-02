@@ -1,9 +1,11 @@
 
-import { ArrowRight, Bot, Pencil, Plus, Trash2 } from "lucide-react";
+import { ArrowRight, Bot, FileText, Pencil, Plus, Trash2 } from "lucide-react";
 
 import type { WorkflowAssignment } from "../types/workflow";
 import { default as WorkflowStatusBadge } from "./WorkflowStatusBadge";
 import type { WorkflowExecutionApi } from "../types/workflow-api";
+import { useState } from "react";
+import { AgentOutputPreviewDialog } from "@/features/tasks/components/AgentOutputPreviewDialog";
 
 
 interface WorkflowAgentSequenceProps {
@@ -30,7 +32,10 @@ export default function WorkflowAgentSequence({
   onDeleteAgent,
   onAddAgent,
 }: WorkflowAgentSequenceProps) {
-  
+  const [selectedOutput, setSelectedOutput] = useState<{
+    agentName: string;
+    output: string;
+  } | null>(null);
   return (
     <>
       <div className="mb-3 flex items-center justify-between">
@@ -45,14 +50,19 @@ export default function WorkflowAgentSequence({
 
       <div className="flex items-stretch gap-3 overflow-x-auto pb-3">
         {assignments.map((assignment, index) => {
-          const result = execution?.results.find(
-            (result) => result.agent_id === assignment.agentId
-          );
+        const result = execution?.results.find(
+  (item) => item.agent_id === assignment.agentId
+);
 
           const agentStatus =
             result?.status === "in_progress"
               ? "running"
               : result?.status ?? assignment.status;
+
+
+
+          const output = result?.output?.result;
+          console.log(result);
 
           return (
             <div
@@ -75,7 +85,24 @@ export default function WorkflowAgentSequence({
                   <WorkflowStatusBadge status={agentStatus} />
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
+              
+               
+
+                <div className="mt-4 flex items-center justify-end border-t border-white/10 pt-3">
+                 {output && (
+                  <button
+                    onClick={() =>
+                      setSelectedOutput({
+                        agentName: assignment.agentName,
+                        output,
+                      })
+                    }
+                    className=" hover:cursor-pointer flex items-center gap-2 p-2 text-xs text-[#A99FFF] hover:text-white transition-colors"
+                  >
+                    <FileText size={16} />
+                   
+                  </button>
+                )}
                   <button
                     onClick={() => onEditAgent(workflowId, assignment)}
                     disabled={isRunning}
@@ -137,6 +164,17 @@ export default function WorkflowAgentSequence({
           </>
         )}
       </div>
+      {selectedOutput && (
+        <AgentOutputPreviewDialog
+          open={!!selectedOutput}
+          onOpenChange={(open) => {
+            if (!open) setSelectedOutput(null);
+          }}
+          agentName={selectedOutput.agentName}
+          assignmentTitle={selectedOutput.agentName}
+          output={selectedOutput.output}
+        />
+      )}
     </>
   );
 }
