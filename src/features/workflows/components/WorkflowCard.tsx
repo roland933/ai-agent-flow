@@ -59,7 +59,7 @@ export default function WorkflowCard({
   return (
 
 
-  <article className="overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-lg shadow-black/10">
+  <article className="overflow-hidden rounded-2xl border border-border bg-card/40 backdrop-blur-sm text-card-foreground shadow-lg shadow-black/10">
       <div className="flex flex-wrap items-center justify-between gap-4 p-5">
         <button
           onClick={() => onToggle(workflow.id)}

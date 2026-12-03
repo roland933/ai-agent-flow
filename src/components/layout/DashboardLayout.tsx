@@ -1,6 +1,7 @@
 
 import type { ReactNode } from "react";
 import AppSidebar from "@/components/layout/AppSidebar";
+import { SnowFall } from "../decorations/SnowFall";
 
 type DashboardLayoutProps = {
   children: ReactNode;
@@ -9,20 +10,22 @@ type DashboardLayoutProps = {
 export default function DashboardLayout({
   children,
 }: DashboardLayoutProps) {
-  
-return (
-  <div className="min-h-screen bg-background text-[#F1F2F7]">
-    <div className="flex min-h-screen">
-      <AppSidebar />
+  return (
+    <div className="relative min-h-screen overflow-hidden bg-background text-foreground">
+      {/* Christmas snowfall */}
+     <SnowFall />
+     
+    <div className="workshop-village" aria-hidden="true" />
 
-      <div className="min-w-0 flex-1">
-       
+      <div className="relative z-10 flex min-h-screen">
+        <AppSidebar />
 
-        <main className="relative p-8">
-          {children}
-        </main>
+        <div className="min-w-0 flex-1">
+          <main className="relative p-8">
+            {children}
+          </main>
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
 }

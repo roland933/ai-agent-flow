@@ -1,3 +1,4 @@
+
 import type { AgentStatus, TaskStatus } from "../types/workflow";
 
 const statusStyles: Record<AgentStatus, string> = {
@@ -15,23 +16,29 @@ const taskStatusStyles: Record<TaskStatus, string> = {
   failed: "border-red-500/30 bg-red-500/10 text-red-400",
 };
 
-export default function WorkflowStatusBadge({ status }: { status: AgentStatus | TaskStatus }) {
+export default function WorkflowStatusBadge({
+  status,
+}: {
+  status: AgentStatus | TaskStatus;
+}) {
   const labels: Record<string, string> = {
-    idle: "Not started",
-    draft: "Draft",
-    pending: "Pending",
-    running: "Running",
-    completed: "Completed",
-    failed: "Failed",
+    idle: "Waiting",
+    draft: "Preparation",
+    pending: "Waiting",
+    running: "Working",
+    completed: "Delivered",
+    failed: "Needs Attention",
   };
 
-  const styles = status in statusStyles
-    ? statusStyles[status as AgentStatus]
-    : taskStatusStyles[status as TaskStatus];
+  const styles =
+    status in statusStyles
+      ? statusStyles[status as AgentStatus]
+      : taskStatusStyles[status as TaskStatus];
 
   return (
-    
-    <span className={`rounded-full border px-2.5 py-1 text-[11px] font-medium ${styles}`}>
+    <span
+      className={`rounded-full border px-2.5 py-1 text-[11px] font-medium ${styles}`}
+    >
       {labels[status]}
     </span>
   );

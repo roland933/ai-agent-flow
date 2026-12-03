@@ -1,15 +1,22 @@
 
-import {
-  Bot,
-  ClipboardList,
-  LayoutDashboard,
-} from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 const navigation = [
-  { label: "Workshop Overview", icon: LayoutDashboard, path: "/" },
-  { label: "Crew", icon: Bot, path: "/agents" },
-  { label: " Tasks", icon: ClipboardList, path: "/tasks" },
+  {
+    label: "Workshop Overview",
+    icon: "/images/workshop-icon.png",
+    path: "/",
+  },
+  {
+    label: "Crew",
+    icon: "/images/crew-icon.png",
+    path: "/agents",
+  },
+  {
+    label: "Workshop Tasks",
+    icon: "/images/tasks-icon.png",
+    path: "/tasks",
+  },
 ];
 
 const linkClasses = ({ isActive }: { isActive: boolean }) =>
@@ -21,18 +28,14 @@ const linkClasses = ({ isActive }: { isActive: boolean }) =>
 
 export default function AppSidebar() {
   return (
-    <aside className="relative flex min-h-screen w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar p-5">
-      <div className="mb-10 flex items-center gap-3">
-       <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary">
-          <Bot size={23} />
-        </div>
-
-        <div>
-         <h1 className="font-semibold tracking-tight text-sidebar-foreground">
-          Santa's Workshop
-          </h1>
-          <p className="text-xs text-muted-foreground">AI Workflow Platform</p>
-        </div>
+    <aside className="relative flex min-h-screen w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar/25 p-5 backdrop-blur-xs">
+      {/* Workshop Logo */}
+      <div className="mb-8 flex justify-center">
+        <img
+          src="/images/logo.png"
+          alt="Santa's Workshop"
+          className="h-auto w-[115%] max-w-none object-contain"
+        />
       </div>
 
       <p className="mb-3 px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
@@ -40,23 +43,24 @@ export default function AppSidebar() {
       </p>
 
       <nav className="space-y-1.5">
-        {navigation.map(({ label, icon: Icon, path }) => (
+        {navigation.map(({ label, icon, path }) => (
           <NavLink
             key={label}
             to={path}
             end={path === "/"}
             className={linkClasses}
           >
-            <Icon
-              size={18}
-              className="shrink-0 transition-transform duration-200 group-hover:scale-105"
+            <img
+              src={icon}
+              alt=""
+              aria-hidden="true"
+            className="h-8 w-8 shrink-0 object-contain transition-transform duration-200 group-hover:scale-105"
             />
+
             <span>{label}</span>
           </NavLink>
         ))}
       </nav>
-
-     
     </aside>
   );
 }
