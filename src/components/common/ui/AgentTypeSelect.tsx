@@ -1,41 +1,36 @@
-
 import { FormSelect } from "@/features/ui/form/FormSelect";
-
-export const AGENT_TYPES = [
-  "Research",
-  "Coding",
-  "Data Analysis",
-  "Content Writing",
-] as const;
+import { useAgentTypes } from "@/features/agents/hooks/use-agent-types";
 
 type AgentTypeSelectProps = {
-  value: string;
-  onChange: (value: string) => void;
+  value: number | null;
+  onChange: (value: number) => void;
   label?: string;
   placeholder?: string;
   disabled?: boolean;
 };
 
-const options = AGENT_TYPES.map((type) => ({
-  label: type,
-  value: type,
-}));
-
 export default function AgentTypeSelect({
   value,
   onChange,
   label = "Worker type",
-  placeholder = "Select an agent type",
+  placeholder = "Select a worker type",
   disabled = false,
 }: AgentTypeSelectProps) {
+  const { data: agentTypes = [], isLoading } = useAgentTypes();
+
+  const options = agentTypes.map((agentType) => ({
+    label: agentType.name,
+    value: String(agentType.id),
+  }));
+
   return (
     <FormSelect
       label={label}
-      value={value}
-      onChange={onChange}
+      value={value === null ? "" : String(value)}
+      onChange={(selectedValue) => onChange(Number(selectedValue))}
       options={options}
-      placeholder={placeholder}
-      disabled={disabled}
+      placeholder={isLoading ? "Loading worker types..." : placeholder}
+      disabled={disabled || isLoading}
     />
   );
 }

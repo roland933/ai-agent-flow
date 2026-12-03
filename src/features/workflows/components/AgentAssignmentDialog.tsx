@@ -5,6 +5,7 @@ import { Dialog } from "@/features/ui/dialog/Dialog";
 import { Button } from "@/features/ui/button/Button";
 import AgentSelector from "@/features/agents/components/AgentSelector";
 import { useAgents } from "@/features/agents/hooks/useAgents";
+import { FormTextarea } from "@/features/ui/form/FormTextarea";
 ;
 
 type AgentAssignmentDialogProps = {
@@ -75,7 +76,7 @@ const availableAgents = agents.filter(
     <Dialog
       open={open}
       onOpenChange={onOpenChange}
-      title={initialAgentId === null ? "Add agent" : "Edit agent"}
+      title={initialAgentId === null ? "Add worker" : "Edit worker"}
       description="Select an agent and configure its instructions."
       size="7xl"
       footer={
@@ -87,7 +88,7 @@ const availableAgents = agents.filter(
           />
           <Button
             disabled={selectedAgents.length === 0 || isLoading || isError}
-            title={initialAgentId === null ? "Add agent" : "Save changes"}
+            title={initialAgentId === null ? "Add worker" : "Save changes"}
             onClick={handleSubmit}
           />
         </>
@@ -102,19 +103,19 @@ const availableAgents = agents.filter(
           />
         
 
-        <div className="flex flex-col gap-2">
-          <label className="text-sm font-medium text-slate-200">
-            Agent instructions
-          </label>
+      
+       
 
-          <textarea
+        <FormTextarea
+            id="Instructions"
             value={instructions}
-            onChange={(event) => setInstructions(event.target.value)}
+            label="Instructions"
+            onChange={setInstructions}
             placeholder="Describe what this agent should do in this workflow..."
-            rows={15}
-            className="w-full resize-none rounded-md border border-white/10 bg-white/[0.02] px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-purple-500 focus:outline-none"
+            rows={100}
+           
           />
-        </div>
+       
       </div>
     </Dialog>
   );

@@ -150,9 +150,6 @@ export default function Overview() {
   return (
     <DashboardLayout>
 
-
-
-
       <HeaderLayout
         title="WORKSHOP OPERATIONS"
         subTitle="Manage Santa's workshop operations."
@@ -160,7 +157,7 @@ export default function Overview() {
           <img
             src="/images/workshop-icon.png"
             alt=""
-            className="h-7 w-7 object-contain"
+           className="h-10 w-10 object-contain"
           />
         }
       >

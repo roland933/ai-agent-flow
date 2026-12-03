@@ -5,6 +5,8 @@ interface WorkshopActionButtonProps {
   onClick: () => void;
   disabled?: boolean;
   variant?: "default" | "danger";
+  size?:string
+  iconSize?:string,
 }
 
 export default function WorkshopActionButton({
@@ -13,6 +15,8 @@ export default function WorkshopActionButton({
   onClick,
   disabled = false,
   variant = "default",
+  size = "h-9 w-9",
+  iconSize="h-7 w-7"
 }: WorkshopActionButtonProps) {
   const isDanger = variant === "danger";
 
@@ -24,7 +28,7 @@ export default function WorkshopActionButton({
       title={label}
       aria-label={label}
       className={`
-        flex h-9 w-9 shrink-0 items-center justify-center
+        flex ${size} shrink-0 items-center justify-center
         rounded-lg border transition-all duration-200
         disabled:cursor-not-allowed disabled:opacity-30
         hover:cursor-pointer
@@ -38,7 +42,7 @@ export default function WorkshopActionButton({
       <img
         src={icon}
         alt=""
-        className="h-7 w-7 object-contain transition-transform duration-200 group-hover:scale-110"
+        className={`${iconSize} object-contain transition-transform duration-200 group-hover:scale-110`}
       />
     </button>
   );

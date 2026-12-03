@@ -1,14 +1,12 @@
-
 import { useState } from "react";
-import { Bot } from "lucide-react";
-import { useAgentStore } from "../store/agentStore";
+
 
 import { Dialog } from "@/features/ui/dialog/Dialog";
 import { FormInput } from "@/features/ui/form/FormInput";
-import { FormTextarea } from "@/features/ui/form/FormTextarea";
 import { Button } from "@/features/ui/button/Button";
 import AgentTypeSelect from "@/components/common/ui/AgentTypeSelect";
-
+import { useCreateAgent } from "../hooks/use-create-agent";
+import { toast } from "sonner";
 type CreateAgentDialogProps = {
   open: boolean;
   onClose: () => void;
@@ -18,38 +16,37 @@ export default function CreateAgentDialog({
   open,
   onClose,
 }: CreateAgentDialogProps) {
-  const createAgent = useAgentStore((state) => state.createAgent);
+  const createAgentMutation = useCreateAgent();
 
   const [name, setName] = useState("");
-  const [description, setDescription] = useState("");
-  const [type, setType] = useState("Research");
-  const [model, setModel] = useState("GPT-4.1");
+  const [agentTypeId, setAgentTypeId] = useState<number | null>(null);
 
   function resetForm() {
     setName("");
-    setDescription("");
-    setType("Research");
-    setModel("GPT-4.1");
+    setAgentTypeId(null);
   }
 
   function handleOpenChange(nextOpen: boolean) {
     if (!nextOpen) onClose();
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (!name.trim()) return;
+    if (!name.trim() || agentTypeId === null) return;
 
-    createAgent({
-      name: name.trim(),
-      description: description.trim(),
-      type,
-      model,
-    });
-
-    resetForm();
-    onClose();
+    try {
+      await createAgentMutation.mutateAsync({
+        name: name.trim(),
+        agent_type_id: agentTypeId,
+      });
+      toast.success("Worker created successfully");
+      resetForm();
+      onClose();
+    } catch (error) {
+      toast.error("Failed to create worker");
+      console.error("Failed to create worker:", error);
+    }
   }
 
   return (
@@ -68,10 +65,15 @@ export default function CreateAgentDialog({
           />
 
           <Button
-            title="Add Worker"
-            icon={<Bot size={16} />}
+            title={
+              createAgentMutation.isPending
+                ? "Creating..."
+                : "Add Worker"
+            }
+          
             type="submit"
             form="create-agent-form"
+            disabled={createAgentMutation.isPending}
           />
         </>
       }
@@ -90,25 +92,11 @@ export default function CreateAgentDialog({
           required
         />
 
-
-
-
         <AgentTypeSelect
-          value={type}
-          onChange={setType}
+          value={agentTypeId}
+          onChange={setAgentTypeId}
+          disabled={createAgentMutation.isPending}
         />
-
-        <FormTextarea
-          id="agent-description"
-          label="Description"
-          value={description}
-          onChange={setDescription}
-          placeholder="What should this worker do?"
-          rows={3}
-        />
-
-
-
       </form>
     </Dialog>
   );

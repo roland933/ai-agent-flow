@@ -16,3 +16,9 @@ export interface AgentApi {
   agent_type_id: number;
   agent_type: AgentTypeApi;
 }
+
+
+export interface AgentCreateRequest {
+  name: string;
+  agent_type_id: number;
+}

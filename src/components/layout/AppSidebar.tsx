@@ -3,7 +3,7 @@ import { NavLink } from "react-router-dom";
 
 const navigation = [
   {
-    label: "Workshop Overview",
+    label: "Operations",
     icon: "/images/workshop-icon.png",
     path: "/",
   },
@@ -13,7 +13,7 @@ const navigation = [
     path: "/agents",
   },
   {
-    label: "Workshop Tasks",
+    label: "Tasks",
     icon: "/images/tasks-icon.png",
     path: "/tasks",
   },
@@ -28,7 +28,7 @@ const linkClasses = ({ isActive }: { isActive: boolean }) =>
 
 export default function AppSidebar() {
   return (
-    <aside className="relative flex min-h-screen w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar/25 p-5 backdrop-blur-xs">
+    <aside className="relative flex min-h-screen w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar/50 p-5 backdrop-blur-xs">
       {/* Workshop Logo */}
       <div className="mb-8 flex justify-center">
         <img

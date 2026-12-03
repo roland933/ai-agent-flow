@@ -20,7 +20,8 @@ import { useAgentStore } from "@/features/agents/store/agentStore";
 import type { Agent } from "../types/agent";
 import { Button } from "@/features/ui/button/Button";
 import CreateButton from "@/components/common/ui/CreateButton";
-
+import { useAgents } from "../hooks/useAgents";
+import WorkshopActionButton from "@/components/common/ui/WorkshopActionButton";
 const statusConfig: Record<
   string,
   { label: string; className: string; icon: typeof Clock3 }
@@ -74,7 +75,11 @@ const getWorkerAvatar = (name: string) => {
 };
 
 export default function AgentsPage() {
-  const agents = useAgentStore((state) => state.agents);
+const {
+  data: agents = [],
+  isLoading,
+  isError,
+} = useAgents();
   const deleteAgent = useAgentStore((state) => state.deleteAgent);
 
   const navigate = useNavigate();
@@ -102,7 +107,7 @@ export default function AgentsPage() {
           <img
             src="/images/crew-icon.png"
             alt=""
-            className="h-7 w-7 object-contain"
+            className="h-10 w-10 object-contain"
           />
         }
       >
@@ -143,8 +148,8 @@ export default function AgentsPage() {
             return (
               <div
                 key={agent.id}
-                onClick={() => navigate(`/agents/${agent.id}`)}
-                className="group cursor-pointer rounded-2xl border border-border bg-card/50 p-5 transition-all duration-200 hover:border-primary/40 hover:bg-accent/40"
+              
+                className=" cursor-pointer rounded-2xl border border-border bg-card/50 backdrop-blur-sm p-5 transition-all duration-200 hover:border-primary/40 hover:bg-accent/40"
               >
                 {/* Card Header */}
                 <div className="flex items-start justify-between gap-3">
@@ -167,9 +172,7 @@ export default function AgentsPage() {
                         {agent.name}
                       </h3>
 
-                      <p className="mt-1 text-xs text-muted-foreground">
-                        {agent.model}
-                      </p>
+                      
                     </div>
                   </div>
 
@@ -199,35 +202,24 @@ export default function AgentsPage() {
                   </div>
 
                   <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      title="Edit worker"
-                      aria-label={`Edit ${agent.name}`}
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        setEditingAgent(agent);
-                      }}
-                      className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
-                    >
-                      <Pencil size={15} />
-                    </button>
 
-                    <button
-                      type="button"
-                      title="Delete worker"
-                      aria-label={`Delete ${agent.name}`}
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        handleDelete(agent);
-                      }}
-                      className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-rose-400/10 hover:text-rose-300"
-                    >
-                      <Trash2 size={15} />
-                    </button>
+                         <WorkshopActionButton
+                                    icon="/images/icons/edit.png"
+                                    label="Edit workflow"
+                                    onClick={() =>setEditingAgent(agent)}
+                                  
+                                  />
 
-                    <div className="rounded-lg p-2 text-muted-foreground transition-colors group-hover:text-primary">
-                      <ArrowUpRight size={16} />
-                    </div>
+
+                        <WorkshopActionButton
+                                  icon="/images/icons/delete.png"
+                                  label="Delete worker"
+                                  onClick={() =>  handleDelete(agent)}
+                                 
+                                
+                                />
+
+                    
                   </div>
                 </div>
               </div>

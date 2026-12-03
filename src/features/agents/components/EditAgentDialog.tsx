@@ -7,27 +7,16 @@ import type { Agent } from "../types/agent";
 
 import { Dialog } from "@/features/ui/dialog/Dialog";
 import { FormInput } from "@/features/ui/form/FormInput";
-import { FormSelect } from "@/features/ui/form/FormSelect";
 import { FormTextarea } from "@/features/ui/form/FormTextarea";
 import { Button } from "@/features/ui/button/Button";
+import AgentTypeSelect from "@/components/common/ui/AgentTypeSelect";
 
 type EditAgentDialogProps = {
   agent: Agent | null;
   onClose: () => void;
 };
 
-const typeOptions = [
-  { label: "Research", value: "Research" },
-  { label: "Coding", value: "Coding" },
-  { label: "Data Analysis", value: "Data Analysis" },
-  { label: "Content Writing", value: "Content Writing" },
-];
 
-const modelOptions = [
-  { label: "GPT-4.1", value: "GPT-4.1" },
-  { label: "Claude", value: "Claude" },
-  { label: "Gemini", value: "Gemini" },
-];
 
 export default function EditAgentDialog({
   agent,
@@ -106,17 +95,12 @@ export default function EditAgentDialog({
           required
         />
 
+
+       <AgentTypeSelect
+                value={type}
+                onChange={setType}
+              />
        
-
-        <FormSelect
-          id="edit-agent-type"
-          label="Worker type"
-          value={type}
-          onChange={setType}
-          options={typeOptions}
-        />
-
-
          <FormTextarea
           id="edit-agent-description"
           label="Description"

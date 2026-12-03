@@ -98,19 +98,19 @@ export default function WorkflowCard({
             disabled={isWorkflowRunning || workflow.assignments.length === 0}
             title="Start Production"
             aria-label="Start Production"
-            className="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-primary transition-all hover:scale-105 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center transition-all hover:scale-105 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {isWorkflowRunning ? (
               <img
                 src="/images/icons/lock-production.png"
                 alt=""
-                className="h-10 w-10 object-contain"
+                className="h-9 w-9 object-contain"
               />
             ) : (
               <img
                 src="/images/icons/start-production.png"
                 alt=""
-                className="h-10 w-10 object-contain"
+                className="h-9 w-9 object-contain"
               />
             )}
           </button>
@@ -120,6 +120,9 @@ export default function WorkflowCard({
             label="Edit workflow"
             onClick={() => onEdit(workflow)}
             disabled={isWorkflowRunning}
+            size="h-10 w-10"
+            iconSize="h-8 w-8"
+
           />
 
           <WorkshopActionButton
@@ -127,6 +130,8 @@ export default function WorkflowCard({
             label="Duplicate workflow"
             onClick={() => onDuplicate(workflow)}
             disabled={isWorkflowRunning}
+            size="h-10 w-10"
+             iconSize="h-8 w-8"
           />
 
           <WorkshopActionButton
@@ -135,8 +140,9 @@ export default function WorkflowCard({
             onClick={() => onDelete(workflow.id)}
             variant="danger"
             disabled={isWorkflowRunning}
+            size="h-10 w-10"
+             iconSize="h-8 w-8"
           />
-
 
 
         </div>
