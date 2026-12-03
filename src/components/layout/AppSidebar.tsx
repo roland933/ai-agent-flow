@@ -3,6 +3,11 @@ import { NavLink } from "react-router-dom";
 
 const navigation = [
   {
+    label: "Welcome",
+    icon: "/images/welcome-icon.png",
+    path: "/welcome",
+  },
+  {
     label: "Operations",
     icon: "/images/workshop-icon.png",
     path: "/",

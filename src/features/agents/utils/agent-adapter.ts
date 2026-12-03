@@ -8,6 +8,7 @@ export function mapWorkflowAgent(data: AgentApi): WorkflowAgent {
     description: data.agent_type.description ?? "",
     type: data.agent_type.name,
     role: data.agent_type.role,
+     agentTypeId: data.agent_type_id,
     responsibilities: data.agent_type.responsibilities,
     expectedOutput: data.agent_type.expected_output,
     constraints: data.agent_type.constraints,

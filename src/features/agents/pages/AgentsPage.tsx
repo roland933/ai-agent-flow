@@ -22,6 +22,8 @@ import { Button } from "@/features/ui/button/Button";
 import CreateButton from "@/components/common/ui/CreateButton";
 import { useAgents } from "../hooks/useAgents";
 import WorkshopActionButton from "@/components/common/ui/WorkshopActionButton";
+import type { WorkflowAgent } from "../types/workflow-agent";
+import DeleteAgentDialog from "../components/DeleteAgentDialog";
 const statusConfig: Record<
   string,
   { label: string; className: string; icon: typeof Clock3 }
@@ -75,26 +77,20 @@ const getWorkerAvatar = (name: string) => {
 };
 
 export default function AgentsPage() {
-const {
-  data: agents = [],
-  isLoading,
-  isError,
-} = useAgents();
-  const deleteAgent = useAgentStore((state) => state.deleteAgent);
+  const {
+    data: agents = [],
+    isLoading,
+    isError,
+  } = useAgents();
 
-  const navigate = useNavigate();
 
   const [createOpen, setCreateOpen] = useState(false);
   const [editingAgent, setEditingAgent] = useState<Agent | null>(null);
+  const [selectedAgentForDelete, setSelectedAgentForDelete] =
+    useState<WorkflowAgent | null>(null);
 
-  const handleDelete = (agent: Agent) => {
-    const confirmed = window.confirm(
-      `Are you sure you want to delete ${agent.name}?`,
-    );
-
-    if (confirmed) {
-      deleteAgent(agent.id);
-    }
+  const handleDelete = (agent: WorkflowAgent) => {
+    setSelectedAgentForDelete(agent)
   };
 
   return (
@@ -115,6 +111,11 @@ const {
           onClick={() => setCreateOpen(true)}
         />
       </HeaderLayout>
+
+      <DeleteAgentDialog
+        agent={selectedAgentForDelete}
+        onClose={() => setSelectedAgentForDelete(null)}
+      />
 
       {agents.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card/50 px-6 py-16 text-center">
@@ -137,7 +138,7 @@ const {
           />
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
           {agents.map((agent) => {
             const status =
               statusConfig[agent.status] ?? statusConfig.Idle;
@@ -148,7 +149,7 @@ const {
             return (
               <div
                 key={agent.id}
-              
+
                 className=" cursor-pointer rounded-2xl border border-border bg-card/50 backdrop-blur-sm p-5 transition-all duration-200 hover:border-primary/40 hover:bg-accent/40"
               >
                 {/* Card Header */}
@@ -172,7 +173,7 @@ const {
                         {agent.name}
                       </h3>
 
-                      
+
                     </div>
                   </div>
 
@@ -203,23 +204,23 @@ const {
 
                   <div className="flex items-center gap-1">
 
-                         <WorkshopActionButton
-                                    icon="/images/icons/edit.png"
-                                    label="Edit workflow"
-                                    onClick={() =>setEditingAgent(agent)}
-                                  
-                                  />
+                    <WorkshopActionButton
+                      icon="/images/icons/edit.png"
+                      label="Edit workflow"
+                      onClick={() => setEditingAgent(agent)}
+
+                    />
 
 
-                        <WorkshopActionButton
-                                  icon="/images/icons/delete.png"
-                                  label="Delete worker"
-                                  onClick={() =>  handleDelete(agent)}
-                                 
-                                
-                                />
+                    <WorkshopActionButton
+                      icon="/images/icons/delete.png"
+                      label="Delete worker"
+                      onClick={() => handleDelete(agent)}
 
-                    
+
+                    />
+
+
                   </div>
                 </div>
               </div>

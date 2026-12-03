@@ -22,3 +22,8 @@ export interface AgentCreateRequest {
   name: string;
   agent_type_id: number;
 }
+
+export interface AgentUpdateRequest {
+  name: string;
+  agent_type_id: number;
+}

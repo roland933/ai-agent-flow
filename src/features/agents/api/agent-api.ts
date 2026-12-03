@@ -1,5 +1,5 @@
 import { apiClient } from "@/api/client";
-import type { AgentApi, AgentTypeApi,AgentCreateRequest } from "../types/agent-api";
+import type { AgentApi, AgentTypeApi,AgentCreateRequest,AgentUpdateRequest } from "../types/agent-api";
 import { agentEndpoints } from "./endpoints";
 
 export async function getAgents(): Promise<AgentApi[]> {
@@ -18,5 +18,22 @@ export async function createAgent(
   return apiClient<AgentApi>(agentEndpoints.create, {
     method: "POST",
     body: data,
+  });
+}
+
+
+export async function updateAgent(
+  id: number,
+  data: AgentUpdateRequest,
+): Promise<AgentApi> {
+  return apiClient<AgentApi>(agentEndpoints.update(id), {
+    method: "PATCH",
+    body: data,
+  });
+}
+
+export async function deleteAgent(id: number): Promise<void> {
+  return apiClient<void>(agentEndpoints.delete(id), {
+    method: "DELETE",
   });
 }

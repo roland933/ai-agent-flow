@@ -4,6 +4,7 @@ export interface WorkflowAgent {
   description: string;
   type: string;
   role: string | null;
+   agentTypeId: number;
   responsibilities: string | null;
   expectedOutput: string | null;
   constraints: string | null;
