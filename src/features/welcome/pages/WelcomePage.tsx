@@ -1,20 +1,21 @@
 
 import { useNavigate } from "react-router-dom";
 import DashboardLayout from "@/components/layout/DashboardLayout";
+import type { ReactNode } from "react";
 
 export default function WelcomePage() {
   const navigate = useNavigate();
 
   return (
     <DashboardLayout>
-    <div className="relative mx-auto flex h-[calc(100vh-8rem)] max-h-[760px] min-h-[580px] w-full max-w-[1400px] items-center overflow-hidden rounded-2xl border border-primary/20 bg-[#071B13]/65 shadow-2xl">
+    <div className="relative mx-auto flex h-[calc(100vh-8rem)]  min-h-[580px] w-full max-w-[1600px] items-center overflow-hidden rounded-2xl border border-primary/20 bg-[#071B13]/65 shadow-2xl">
         
         <div className="absolute inset-0">
          <img
-  src="/images/santa-welcome.png"
-  alt="Santa Claus and Christmas tree"
-  className="absolute bottom-0 right-0 h-full w-auto max-w-[50%] object-contain object-bottom"
-/>
+            src="/images/santa-welcome.png"
+            alt="Santa Claus and Christmas tree"
+            className="absolute bottom-0 top-10 right-0 h-full w-auto max-w-[52%] object-contain object-bottom"
+          />
         <div className="absolute inset-y-0 left-0 z-[1] w-[65%] bg-gradient-to-r from-[#03140D]/95 via-[#03140D]/75 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#071B13]/50 via-transparent to-transparent" />
         </div>
@@ -39,19 +40,37 @@ export default function WelcomePage() {
 
         <div className="mt-7 space-y-4">
             <Feature
-              icon="⚡"
+              icon={
+                 <img
+                src="/images/icons/workshop-operation.png"
+                alt=""
+                className="h-10 w-10 object-contain"
+              />
+              }
               title="Build Workflows"
               description="Design and run multi-agent workflows."
             />
 
             <Feature
-              icon="🎄"
+               icon={
+                 <img
+                src="/images/crew-icon.png"
+                alt=""
+                className="h-10 w-10 object-contain"
+              />
+              }
               title="Manage Your Crew"
               description="Create and customize your AI workers."
             />
 
             <Feature
-              icon="✓"
+                icon={
+                 <img
+                src="/images/tasks-icon.png"
+                alt=""
+                className="h-10 w-10 object-contain"
+              />
+              }
               title="Track Progress"
               description="Monitor tasks and results in real time."
             />
@@ -80,7 +99,7 @@ function Feature({
   title,
   description,
 }: {
-  icon: string;
+  icon: ReactNode;
   title: string;
   description: string;
 }) {
