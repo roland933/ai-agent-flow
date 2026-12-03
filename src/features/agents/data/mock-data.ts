@@ -1,30 +1,4 @@
 
-export const dashboardStats = [
-  {
-    title: "Total Agents",
-    value: "12",
-    change: "+2 this week",
-    icon: "bot",
-  },
-  {
-    title: "Active Tasks",
-    value: "8",
-    change: "3 running now",
-    icon: "activity",
-  },
-  {
-    title: "Success Rate",
-    value: "94.8%",
-    change: "+2.4% this month",
-    icon: "check",
-  },
-  {
-    title: "Total Executions",
-    value: "1,284",
-    change: "+18.2% this month",
-    icon: "chart",
-  },
-];
 
 export const agents = [
   {
@@ -63,12 +37,3 @@ export const agents = [
   },
 ];
 
-export const weeklyExecutions = [
-  { day: "Mon", executions: 42 },
-  { day: "Tue", executions: 58 },
-  { day: "Wed", executions: 47 },
-  { day: "Thu", executions: 75 },
-  { day: "Fri", executions: 63 },
-  { day: "Sat", executions: 91 },
-  { day: "Sun", executions: 68 },
-];

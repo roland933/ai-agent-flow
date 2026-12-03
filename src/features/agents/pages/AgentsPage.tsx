@@ -1,26 +1,77 @@
 
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import {
+  Plus,
+  Bot,
+  Pencil,
+  Trash2,
+  ArrowUpRight,
+  CheckCircle2,
+  Clock3,
+  AlertCircle,
+} from "lucide-react";
 import { useNavigate } from "react-router-dom";
+
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import { HeaderLayout } from "@/components/layout/HeaderLayout";
 import CreateAgentDialog from "@/features/agents/components/CreateAgentDialog";
 import EditAgentDialog from "@/features/agents/components/EditAgentDialog";
 import { useAgentStore } from "@/features/agents/store/agentStore";
-import DataTable from "@/features/ui/table/DataTable";
-import Select from "@/features/ui/select/Select"
 import type { Agent } from "../types/agent";
-import { getAgentColumns } from "../columns/agentColumns";
-import NumberInput from "@/features/ui/input/NumberInput";
-import { SearchInput } from "@/features/ui/input/SearchInput";
-import { FilterBox } from "@/features/ui/filter-box/FilterBox";
 import { Button } from "@/features/ui/button/Button";
-import { TableToolbar } from "@/features/ui/table/TableToolbar";
-import {
-  Bot,
-} from "lucide-react";
-import AgentTypeSelect from "@/components/common/ui/AgentTypeSelect";
-import AgentModelSelect from "@/components/common/ui/AgentModelSelect";
+import CreateButton from "@/components/common/ui/CreateButton";
+
+const statusConfig: Record<
+  string,
+  { label: string; className: string; icon: typeof Clock3 }
+> = {
+  Running: {
+    label: "Working",
+    className: "border-primary/25 bg-primary/10 text-primary",
+    icon: Clock3,
+  },
+  Idle: {
+    label: "Waiting",
+    className: "border-border bg-muted/50 text-muted-foreground",
+    icon: Clock3,
+  },
+  Error: {
+    label: "Needs Attention",
+    className: "border-rose-400/20 bg-rose-400/10 text-rose-300",
+    icon: AlertCircle,
+  },
+};
+
+const getWorkerAvatar = (name: string) => {
+  const normalizedName = name.toLowerCase();
+
+  if (normalizedName.includes("research")) {
+    return "/images/avatars/research.png";
+  }
+
+  if (
+    normalizedName.includes("code") ||
+    normalizedName.includes("developer")
+  ) {
+    return "/images/avatars/code-worker.png";
+  }
+
+  if (
+    normalizedName.includes("data") ||
+    normalizedName.includes("analyst")
+  ) {
+    return "/images/avatars/data-analyst.png";
+  }
+
+  if (
+    normalizedName.includes("content") ||
+    normalizedName.includes("writer")
+  ) {
+    return "/images/avatars/content-writer.png";
+  }
+
+  return null;
+};
 
 export default function AgentsPage() {
   const agents = useAgentStore((state) => state.agents);
@@ -28,146 +79,162 @@ export default function AgentsPage() {
 
   const navigate = useNavigate();
 
-  const [search, setSearch] = useState("");
-  const [status, setStatus] = useState<string>("All");
-  const [createOpen, setCreateOpen] = useState<boolean>(false);
+  const [createOpen, setCreateOpen] = useState(false);
   const [editingAgent, setEditingAgent] = useState<Agent | null>(null);
-  const [model, setModel] = useState<string>("All");
-  const [type, setType] = useState<string>("All");
 
-  const [minTasks, setMinTasks] = useState("");
-  const models = [
-  { label: "All models", value: "All" },
-  ...[...new Set(agents.map((agent) => agent.model))].map((model) => ({
-    label: model,
-    value: model,
-  })),
-];
-
-
-  const columns = getAgentColumns({
-    onEdit: (agent) => setEditingAgent(agent),
-
-    onDelete: (agent) => {
-      const confirmed = window.confirm(
-        `Biztosan törlöd ezt az agentet: ${agent.name}?`,
-      );
-
-      if (confirmed) {
-        deleteAgent(agent.id);
-      }
-    },
-
-    onView: (agent) => navigate(`/agents/${agent.id}`),
-  });
-
-
-
-  const filteredAgents = agents.filter((agent) => {
-    const searchTerm = search.toLowerCase().trim();
-
-    const matchesSearch =
-      agent.name.toLowerCase().includes(searchTerm) ||
-      agent.description.toLowerCase().includes(searchTerm) ||
-      agent.model.toLowerCase().includes(searchTerm);
-
-    const matchesStatus =
-      status === "All" || agent.status === status;
-
-    const matchesModel =
-      model === "All" || agent.model === model;
-
-    const matchesMinTasks =
-      minTasks === "" ||
-      agent.tasksCompleted >= Number(minTasks);
-
-    return (
-      matchesSearch &&
-      matchesStatus &&
-      matchesModel &&
-      matchesMinTasks
+  const handleDelete = (agent: Agent) => {
+    const confirmed = window.confirm(
+      `Are you sure you want to delete ${agent.name}?`,
     );
-  });
+
+    if (confirmed) {
+      deleteAgent(agent.id);
+    }
+  };
 
   return (
     <DashboardLayout>
+
       <HeaderLayout
-        title="Workers"
-        icon={<Bot  />}
-        subTitle="Manage and configure your AI agents."
+        title="Workshop Crew"
+        subTitle="Manage and configure your workshop workers."
+        icon={
+          <img
+            src="/images/crew-icon.png"
+            alt=""
+            className="h-7 w-7 object-contain"
+          />
+        }
       >
-       <Button
-          title="Create worker"
-          icon={<Plus size={17} />}
+        <CreateButton
           onClick={() => setCreateOpen(true)}
         />
       </HeaderLayout>
 
-        <FilterBox   
-              onReset={() => {
-          setSearch("");
-          setStatus("All");
-          setModel("All");
-          setMinTasks("");
-        }}>
-          
-          
-          <SearchInput
-            label="Search"
-            placeholder="Search agents"
-            value={search}
-            onChange={setSearch}
+      {agents.length === 0 ? (
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card/50 px-6 py-16 text-center">
+          <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary">
+            <Bot size={30} />
+          </div>
+
+          <h3 className="text-lg font-semibold text-foreground">
+            Your workshop crew is empty
+          </h3>
+
+          <p className="mt-2 max-w-sm text-sm text-muted-foreground">
+            Add your first worker and start building your workshop crew.
+          </p>
+
+          <Button
+            title="Add Worker"
+            icon={<Plus size={17} />}
+            onClick={() => setCreateOpen(true)}
           />
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {agents.map((agent) => {
+            const status =
+              statusConfig[agent.status] ?? statusConfig.Idle;
 
+            const StatusIcon = status.icon;
+            const avatar = getWorkerAvatar(agent.name);
 
-          <Select
-            label="Status"
-            value={status}
-            onChange={setStatus}
-            options={[
-              { label: "All", value: "All" },
-              { label: "Running", value: "Running" },
-              { label: "Idle", value: "Idle" },
-              { label: "Error", value: "Error" },
-            ]}
-          />
+            return (
+              <div
+                key={agent.id}
+                onClick={() => navigate(`/agents/${agent.id}`)}
+                className="group cursor-pointer rounded-2xl border border-border bg-card/50 p-5 transition-all duration-200 hover:border-primary/40 hover:bg-accent/40"
+              >
+                {/* Card Header */}
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-3">
+                    {/* Worker Avatar */}
+                    <div className="flex h-[88px] w-[88px] shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-primary/20 bg-primary/10">
+                      {avatar ? (
+                        <img
+                          src={avatar}
+                          alt={`${agent.name} avatar`}
+                          className="h-full w-full object-contain scale-110"
+                        />
+                      ) : (
+                        <Bot size={28} className="text-primary" />
+                      )}
+                    </div>
 
-         <AgentModelSelect
-            value={model}
-            onChange={setModel}
-          />
+                    <div className="min-w-0">
+                      <h3 className="truncate font-semibold text-foreground">
+                        {agent.name}
+                      </h3>
 
-          <AgentTypeSelect
-            value={type}
-            onChange={setType}
-          />
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {agent.model}
+                      </p>
+                    </div>
+                  </div>
 
+                  <span
+                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-1 text-[11px] font-medium ${status.className}`}
+                  >
+                    <StatusIcon size={12} />
+                    {status.label}
+                  </span>
+                </div>
 
-          <NumberInput
-            label="Minimum completed tasks"
-            value={minTasks}
-            onChange={setMinTasks}
-            placeholder="Any amount"
-            min={0}
-          />
+                {/* Description */}
+                <p className="mt-5 min-h-[60px] text-sm leading-relaxed text-muted-foreground">
+                  {agent.description || "No description available."}
+                </p>
 
+                {/* Card Footer */}
+                <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <CheckCircle2 size={15} className="text-primary" />
+                    <span>
+                      <strong className="text-foreground">
+                        {agent.tasksCompleted}
+                      </strong>{" "}
+                      completed tasks
+                    </span>
+                  </div>
 
-        </FilterBox>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      title="Edit worker"
+                      aria-label={`Edit ${agent.name}`}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        setEditingAgent(agent);
+                      }}
+                      className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                    >
+                      <Pencil size={15} />
+                    </button>
 
+                    <button
+                      type="button"
+                      title="Delete worker"
+                      aria-label={`Delete ${agent.name}`}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        handleDelete(agent);
+                      }}
+                      className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-rose-400/10 hover:text-rose-300"
+                    >
+                      <Trash2 size={15} />
+                    </button>
 
-     <TableToolbar
-        filteredCount={filteredAgents.length}
-        totalCount={agents.length}
-        itemName="agents"
-          />
-     
-
-      <DataTable
-        columns={columns}
-        data={filteredAgents}
-        onRowClick={(agent) => navigate(`/agents/${agent.id}`)}
-        getRowId={(agent) => agent.id}
-      />
+                    <div className="rounded-lg p-2 text-muted-foreground transition-colors group-hover:text-primary">
+                      <ArrowUpRight size={16} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
 
       <CreateAgentDialog
         open={createOpen}

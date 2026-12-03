@@ -24,7 +24,7 @@ const options = AGENT_TYPES.map((type) => ({
 export default function AgentTypeSelect({
   value,
   onChange,
-  label = "Agent type",
+  label = "Worker type",
   placeholder = "Select an agent type",
   disabled = false,
 }: AgentTypeSelectProps) {

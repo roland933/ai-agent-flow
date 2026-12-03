@@ -93,13 +93,17 @@ export default function TasksPage() {
       />
 
 
-      <HeaderLayout
-        title="Tasks"
-        subTitle="Track and manage your AI agent tasks."
-        icon={<ClipboardList size={24} />}
-      >
-       
-      </HeaderLayout>
+        <HeaderLayout
+          title="Tasks"
+          subTitle="Track and manage your workshop tasks."
+            icon={
+              <img
+                src="/images/tasks-icon.png"
+                alt=""
+                className="h-7 w-7 object-contain"
+              />
+            }
+          />
 
       <FilterBox onReset={handleResetFilters}>
         <SearchInput

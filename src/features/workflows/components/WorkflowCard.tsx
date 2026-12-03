@@ -16,7 +16,7 @@ import {
   WorkflowTaskSection,
 } from ".";
 import type { WorkflowExecutionApi } from "../types/workflow-api";
-
+import WorkshopActionButton from "@/components/common/ui/WorkshopActionButton";
 
 interface WorkflowCardProps {
   workflow: Workflow;
@@ -51,7 +51,7 @@ export default function WorkflowCard({
   onAddAgent,
 }: WorkflowCardProps) {
 
-  const workflowStatus =  execution?.status === "in_progress" ? "running" : execution?.status ?? workflow.taskStatus;
+  const workflowStatus = execution?.status === "in_progress" ? "running" : execution?.status ?? workflow.taskStatus;
 
   const isWorkflowRunning = execution?.status === "in_progress";
 
@@ -59,79 +59,91 @@ export default function WorkflowCard({
   return (
 
 
-  <article className="overflow-hidden rounded-2xl border border-border bg-card/40 backdrop-blur-sm text-card-foreground shadow-lg shadow-black/10">
+    <article className="overflow-hidden rounded-2xl border border-border bg-card/40 backdrop-blur-sm text-card-foreground shadow-lg shadow-black/10">
       <div className="flex flex-wrap items-center justify-between gap-4 p-5">
         <button
           onClick={() => onToggle(workflow.id)}
           className="flex min-w-0 flex-1 items-center gap-3 text-left"
         >
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary">
-            <GitBranch size={19} />
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10">
+            <img
+              src="/images/icons/workshop-operation.png"
+              alt="Workshop Operation"
+              className="h-12 w-12 object-contain"
+            />
           </div>
-
           <div className="min-w-0">
-           <h3 className="truncate font-semibold text-foreground">
+            <h3 className="truncate font-semibold text-foreground">
               {workflow.name}
             </h3>
-         <p className="mt-1 truncate text-sm text-muted-foreground">
+            <p className="mt-1 truncate text-sm text-muted-foreground">
               {workflow.description}
             </p>
           </div>
 
           <ChevronDown
             size={18}
-            className={`ml-2 shrink-0 text-muted-foreground transition-transform ${
-              isExpanded ? "rotate-180" : ""
-            }`}
+            className={`ml-2 shrink-0 text-muted-foreground transition-transform ${isExpanded ? "rotate-180" : ""
+              }`}
           />
         </button>
 
         <div className="flex items-center gap-2">
-            <div className="border-r border-[#303444]/50  mr-5 py-5 px-5">
-             <WorkflowStatusBadge status={workflowStatus} />
+          <div className="border-r border-[#303444]/50  mr-5 py-5 px-5">
+            <WorkflowStatusBadge status={workflowStatus} />
           </div>
 
           <button
             onClick={() => onRun(workflow)}
             disabled={isWorkflowRunning || workflow.assignments.length === 0}
-            title="Run workflow"
-          className="flex cursor-pointer items-center gap-2 rounded-lg bg-primary px-3 py-2 text-xs font-medium text-primary-foreground transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
+            title="Start Production"
+            aria-label="Start Production"
+            className="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-primary transition-all hover:scale-105 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {isWorkflowRunning ? <Lock size={14} /> : <Play size={14} />}
-            {isWorkflowRunning ? "Running..." : "Run"}
+            {isWorkflowRunning ? (
+              <img
+                src="/images/icons/lock-production.png"
+                alt=""
+                className="h-10 w-10 object-contain"
+              />
+            ) : (
+              <img
+                src="/images/icons/start-production.png"
+                alt=""
+                className="h-10 w-10 object-contain"
+              />
+            )}
           </button>
 
-          <button
+          <WorkshopActionButton
+            icon="/images/icons/edit.png"
+            label="Edit workflow"
             onClick={() => onEdit(workflow)}
             disabled={isWorkflowRunning}
-            title="Edit workflow"
-            className="cursor-pointer rounded-lg p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-primary disabled:cursor-not-allowed disabled:opacity-30"
-          >
-            <Pencil size={16} />
-          </button>
+          />
 
-          <button
+          <WorkshopActionButton
+            icon="/images/icons/duplicate.png"
+            label="Duplicate workflow"
             onClick={() => onDuplicate(workflow)}
             disabled={isWorkflowRunning}
-            title="Duplicate workflow"
-            className="cursor-pointer rounded-lg p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-primary disabled:cursor-not-allowed disabled:opacity-30"
-          >
-            <Copy size={16} />
-          </button>
+          />
 
-          <button
+          <WorkshopActionButton
+            icon="/images/icons/delete.png"
+            label="Delete workflow"
             onClick={() => onDelete(workflow.id)}
+            variant="danger"
             disabled={isWorkflowRunning}
-            title="Delete workflow"
-            className="hover:cursor-pointer rounded-lg p-2 text-muted-foreground transition-colors hover:bg-red-500/10 hover:text-red-400 disabled:opacity-30"
-          >
-            <Trash2 size={16} />
-          </button>
+          />
+
+
+
         </div>
       </div>
 
       {isExpanded && (
-       <div className="border-t border-border p-5">
+        <div className="border-t border-border p-5">
           <WorkflowTaskSection title={workflow.taskTitle} />
 
           <WorkflowAgentSequence
@@ -146,7 +158,7 @@ export default function WorkflowCard({
           />
 
           {isWorkflowRunning && (
-           <div className="mt-3 flex items-center gap-2 text-xs text-primary">
+            <div className="mt-3 flex items-center gap-2 text-xs text-primary">
               <Lock size={13} />
               Workflow is running. Editing is disabled.
             </div>

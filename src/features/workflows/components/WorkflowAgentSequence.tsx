@@ -1,12 +1,12 @@
 
-import { ArrowRight, Bot, FileText, Pencil, Plus, Trash2 } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, FileText, Plus } from "lucide-react";
 
 import type { WorkflowAssignment } from "../types/workflow";
 import { default as WorkflowStatusBadge } from "./WorkflowStatusBadge";
 import type { WorkflowExecutionApi } from "../types/workflow-api";
-import { useState } from "react";
 import { AgentOutputPreviewDialog } from "@/features/tasks/components/AgentOutputPreviewDialog";
-
+import WorkshopActionButton from "@/components/common/ui/WorkshopActionButton";
 
 interface WorkflowAgentSequenceProps {
   workflowId: number;
@@ -22,6 +22,28 @@ interface WorkflowAgentSequenceProps {
   onAddAgent: (workflowId: number) => void;
 }
 
+const getWorkerAvatar = (agentName: string): string | null => {
+  const name = agentName.toLowerCase();
+
+  if (name.includes("research")) {
+    return "/images/avatars/research.png";
+  }
+
+  if (name.includes("code")) {
+    return "/images/avatars/code-worker.png";
+  }
+
+  if (name.includes("analyst") || name.includes("data")) {
+    return "/images/avatars/data-analyst.png";
+  }
+
+  if (name.includes("writer") || name.includes("content")) {
+    return "/images/avatars/content-writer.png";
+  }
+
+  return null;
+};
+
 export default function WorkflowAgentSequence({
   workflowId,
   assignments,
@@ -36,10 +58,11 @@ export default function WorkflowAgentSequence({
     agentName: string;
     output: string;
   } | null>(null);
+
   return (
     <>
       <div className="mb-3 flex items-center justify-between">
-      <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           Production Line
         </h4>
 
@@ -59,81 +82,96 @@ export default function WorkflowAgentSequence({
               ? "running"
               : result?.status ?? assignment.status;
 
-
-
           const output = result?.output?.result;
-          console.log(result);
+          const avatar = getWorkerAvatar(assignment.agentName);
 
           return (
             <div
               key={assignment.id}
               className="flex shrink-0 items-center gap-3"
             >
-           <div className="w-[230px] rounded-xl border border-border bg-card p-4 transition-colors">
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider opacity-80">
+              <div className="flex min-h-[210px] w-[260px] flex-col rounded-xl border border-border bg-card p-4 transition-colors">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <Bot size={17} />
+
+                  <span className="text-xs text-muted-foreground">
+                    Worker
+                  </span>
                 </div>
 
-               <h4 className="truncate text-sm font-semibold text-card-foreground">
-                  {assignment.agentName}
-                </h4>
+                <div className="mt-3 flex items-center gap-3">
+                  {avatar ? (
+                    <img
+                      src={avatar}
+                      alt={assignment.agentName}
+                      className="h-16 w-16 shrink-0 object-contain"
+                    />
+                  ) : (
+                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-2xl font-semibold text-primary">
+                      {assignment.agentName.charAt(0).toUpperCase()}
+                    </div>
+                  )}
 
-                <div className="mt-3">
-                  <WorkflowStatusBadge status={agentStatus} />
+                  <div className="min-w-0">
+                    <h4 className="break-words text-sm font-semibold text-card-foreground">
+                      {assignment.agentName}
+                    </h4>
+
+                    <div className="mt-2">
+                      <WorkflowStatusBadge status={agentStatus} />
+                    </div>
+                  </div>
                 </div>
 
-
-
-
-             <div className="mt-4 flex items-center justify-end border-t border-border pt-3">
+                <div className="mt-auto flex items-center justify-end gap-1 border-t border-border pt-3">
                   {output && (
                     <button
+                      type="button"
                       onClick={() =>
                         setSelectedOutput({
                           agentName: assignment.agentName,
                           output,
                         })
                       }
-                     className="flex cursor-pointer items-center gap-2 p-2 text-xs text-primary transition-colors hover:text-foreground"
+                      title="View output"
+                      aria-label={`View ${assignment.agentName} output`}
+                      className="rounded-lg p-2 text-primary transition-colors hover:bg-primary/10 hover:text-foreground"
                     >
                       <FileText size={16} />
-
                     </button>
                   )}
-                  <button
-                    onClick={() => onEditAgent(workflowId, assignment)}
-                    disabled={isRunning}
-                    title={
+
+                  <WorkshopActionButton
+                    icon="/images/icons/edit.png"
+                    label={
                       assignment.instructions
                         ? "Edit instructions"
                         : "Add instructions"
                     }
-                  className="cursor-pointer rounded-lg p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-primary disabled:cursor-not-allowed disabled:opacity-30"
-                  >
-                   
-                      <Pencil size={16} />
-                   
-                  </button>
-
-                  <button
-                    onClick={() => onDeleteAgent(workflowId, assignment.id)}
+                    onClick={() => onEditAgent(workflowId, assignment)}
                     disabled={isRunning}
-                    title="Remove agent"
-                    className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-red-500/10 hover:text-red-400 disabled:cursor-not-allowed disabled:opacity-30"
-                  >
-                    <Trash2 size={16} />
-                  </button>
+                  />
+
+                  <WorkshopActionButton
+                    icon="/images/icons/delete.png"
+                    label="Remove worker"
+                    onClick={() =>
+                      onDeleteAgent(workflowId, assignment.id)
+                    }
+                    variant="danger"
+                    disabled={isRunning}
+                  />
                 </div>
               </div>
 
               {index !== assignments.length - 1 && (
-                <ArrowRight
-                  size={18}
-                 className="shrink-0 text-primary"
-                />
+              <img
+  src="/images/icons/arrow-right.png"
+  alt=""
+  className="h-5 w-5 shrink-0 object-contain"
+/>
               )}
             </div>
           );
@@ -142,26 +180,32 @@ export default function WorkflowAgentSequence({
         {assignments.length < maxAgents && (
           <>
             {assignments.length > 0 && (
-              <ArrowRight
-                size={18}
-               className="shrink-0 text-primary self-center"
-              />
+           <img
+    src="/images/icons/arrow-right.png"
+    alt=""
+    className="h-5 w-5 shrink-0 self-center object-contain"
+  />
             )}
 
             <button
               onClick={() => onAddAgent(workflowId)}
               disabled={isRunning}
-             className="flex min-h-[190px] w-[190px] shrink-0 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-primary/40 bg-primary/5 text-primary transition-colors hover:border-primary hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-30"
+              className="flex min-h-[210px] w-[190px] shrink-0 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-primary/40 bg-primary/5 text-primary transition-colors hover:border-primary hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-30"
             >
               <Plus size={24} />
-              <span className="text-sm font-medium">	Add Worker</span>
-             <span className="text-xs text-muted-foreground">
+
+              <span className="text-sm font-medium">
+                Add Worker
+              </span>
+
+              <span className="text-xs text-muted-foreground">
                 {maxAgents - assignments.length} slot(s) available
               </span>
             </button>
           </>
         )}
       </div>
+
       {selectedOutput && (
         <AgentOutputPreviewDialog
           open={!!selectedOutput}

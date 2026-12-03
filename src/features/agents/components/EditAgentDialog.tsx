@@ -72,9 +72,9 @@ export default function EditAgentDialog({
       onOpenChange={(nextOpen) => {
         if (!nextOpen) onClose();
       }}
-      title="Edit Agent"
-      description="Update your agent configuration."
-      size="lg"
+      title="Edit worker"
+      description="Update your worker configuration."
+      size="2xl"
       footer={
         <>
           <Button
@@ -99,37 +99,34 @@ export default function EditAgentDialog({
       >
         <FormInput
           id="edit-agent-name"
-          label="Agent name"
+         label="Worker name"
           value={name}
           onChange={setName}
           placeholder="e.g. Research Agent"
           required
         />
 
-        <FormTextarea
-          id="edit-agent-description"
-          label="Description"
-          value={description}
-          onChange={setDescription}
-          placeholder="What does this agent do?"
-          rows={3}
-        />
+       
 
         <FormSelect
           id="edit-agent-type"
-          label="Agent type"
+          label="Worker type"
           value={type}
           onChange={setType}
           options={typeOptions}
         />
 
-        <FormSelect
-          id="edit-agent-model"
-          label="AI Model"
-          value={model}
-          onChange={setModel}
-          options={modelOptions}
+
+         <FormTextarea
+          id="edit-agent-description"
+          label="Description"
+          value={description}
+          onChange={setDescription}
+          placeholder="What should this worker do?"
+          rows={3}
         />
+
+        
       </form>
     </Dialog>
   );

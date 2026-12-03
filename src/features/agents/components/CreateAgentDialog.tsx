@@ -8,7 +8,6 @@ import { FormInput } from "@/features/ui/form/FormInput";
 import { FormTextarea } from "@/features/ui/form/FormTextarea";
 import { Button } from "@/features/ui/button/Button";
 import AgentTypeSelect from "@/components/common/ui/AgentTypeSelect";
-import AgentModelSelect from "@/components/common/ui/AgentModelSelect";
 
 type CreateAgentDialogProps = {
   open: boolean;
@@ -91,6 +90,14 @@ export default function CreateAgentDialog({
           required
         />
 
+
+
+
+        <AgentTypeSelect
+          value={type}
+          onChange={setType}
+        />
+
         <FormTextarea
           id="agent-description"
           label="Description"
@@ -100,17 +107,8 @@ export default function CreateAgentDialog({
           rows={3}
         />
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <AgentTypeSelect
-            value={type}
-            onChange={setType}
-          />
 
-          <AgentModelSelect
-            value={model}
-            onChange={setModel}
-          />
-        </div>
+
       </form>
     </Dialog>
   );
