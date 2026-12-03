@@ -98,7 +98,7 @@ export default function WorkflowCard({
             disabled={isWorkflowRunning || workflow.assignments.length === 0}
             title="Start Production"
             aria-label="Start Production"
-            className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center transition-all hover:scale-105 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center transition-all hover:scale-105 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40 disabled:grayscale-100"
           >
             {isWorkflowRunning ? (
               <img

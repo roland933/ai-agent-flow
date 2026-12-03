@@ -8,20 +8,20 @@ export default function WelcomePage() {
 
   return (
     <DashboardLayout>
-    <div className="relative mx-auto flex h-[calc(100vh-8rem)]  min-h-[580px] w-full max-w-[1600px] items-center overflow-hidden rounded-2xl border border-primary/20 bg-[#071B13]/65 shadow-2xl">
+    <div className="relative mx-auto flex h-[calc(100vh-8rem)] max-h-[700px] min-h-[580px] w-full max-w-[1400px] items-center overflow-hidden rounded-2xl border border-primary/20 bg-[#071B13]/65 shadow-2xl">
         
         <div className="absolute inset-0">
          <img
             src="/images/santa-welcome.png"
             alt="Santa Claus and Christmas tree"
-            className="absolute bottom-0 top-10 right-0 h-full w-auto max-w-[52%] object-contain object-bottom"
+            className="absolute bottom-0  top-10 right-0 h-full w-auto max-w-[52%] object-contain object-bottom"
           />
-        <div className="absolute inset-y-0 left-0 z-[1] w-[65%] bg-gradient-to-r from-[#03140D]/95 via-[#03140D]/75 to-transparent" />
+          <div className="absolute inset-y-0 left-0 z-[1] w-[65%] bg-gradient-to-r from-[#03140D]/95 via-[#03140D]/75 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#071B13]/50 via-transparent to-transparent" />
         </div>
 
      
-     <div className="relative z-10 max-w-lg px-10 py-10 lg:px-14">
+     <div className="relative z-10 max-w-lg px-10 py-10 lg:px-14 ">
           <p className="mb-5 text-sm font-bold uppercase tracking-[0.3em] text-[#D9AD55]">
             Welcome to
           </p>

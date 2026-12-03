@@ -12,6 +12,7 @@ export default function DashboardLayout({
   children,
 }: DashboardLayoutProps) {
      const location = useLocation();
+     console.log(location)
   return (
     <div className="relative min-h-screen overflow-hidden bg-background text-foreground">
       {/* Christmas snowfall */}
@@ -20,7 +21,7 @@ export default function DashboardLayout({
     <div className="workshop-village" aria-hidden="true" />
 
       <div className="relative z-10 flex min-h-screen">
-        {location.pathname === "welcome" && (
+        {location.pathname !== "/welcome" && (
 
            <AppSidebar />
         )}

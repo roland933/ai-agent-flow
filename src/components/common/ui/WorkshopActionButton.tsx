@@ -31,6 +31,7 @@ export default function WorkshopActionButton({
         flex ${size} shrink-0 items-center justify-center
         rounded-lg border transition-all duration-200
         disabled:cursor-not-allowed disabled:opacity-30
+        disabled:grayscale-100
         hover:cursor-pointer
         ${
           isDanger
