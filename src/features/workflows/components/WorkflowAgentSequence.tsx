@@ -7,6 +7,8 @@ import { default as WorkflowStatusBadge } from "./WorkflowStatusBadge";
 import type { WorkflowExecutionApi } from "../types/workflow-api";
 import { AgentOutputPreviewDialog } from "@/features/tasks/components/AgentOutputPreviewDialog";
 import WorkshopActionButton from "@/components/common/ui/WorkshopActionButton";
+import { getWorkerAvatar } from "@/features/agents/pages/AgentsPage";
+import { useAgents } from "@/features/agents/hooks/useAgents";
 
 interface WorkflowAgentSequenceProps {
   workflowId: number;
@@ -22,27 +24,7 @@ interface WorkflowAgentSequenceProps {
   onAddAgent: (workflowId: number) => void;
 }
 
-const getWorkerAvatar = (agentName: string): string | null => {
-  const name = agentName.toLowerCase();
 
-  if (name.includes("research")) {
-    return "/images/avatars/research.png";
-  }
-
-  if (name.includes("code")) {
-    return "/images/avatars/code-worker.png";
-  }
-
-  if (name.includes("analyst") || name.includes("data")) {
-    return "/images/avatars/data-analyst.png";
-  }
-
-  if (name.includes("writer") || name.includes("content")) {
-    return "/images/avatars/content-writer.png";
-  }
-
-  return null;
-};
 
 export default function WorkflowAgentSequence({
   workflowId,
@@ -58,6 +40,8 @@ export default function WorkflowAgentSequence({
     agentName: string;
     output: string;
   } | null>(null);
+
+  const {data:agents} = useAgents()
 
   return (
     <>
@@ -76,7 +60,7 @@ export default function WorkflowAgentSequence({
           const result = execution?.results.find(
             (item) => item.agent_id === assignment.agentId
           );
-
+            
           const agentStatus =
             result?.status === "in_progress"
               ? "running"
@@ -84,6 +68,8 @@ export default function WorkflowAgentSequence({
 
           const output = result?.output?.result;
           const avatar = getWorkerAvatar(assignment.agentName);
+          
+          const agentType = agents?.find(agent => agent.agentTypeId == assignment.agentId)?.type ?? "Worker"
 
           return (
             <div
@@ -97,7 +83,7 @@ export default function WorkflowAgentSequence({
                   </span>
 
                   <span className="text-xs text-muted-foreground">
-                    Worker
+                   {agentType}
                   </span>
                 </div>
 
@@ -114,8 +100,8 @@ export default function WorkflowAgentSequence({
                     </div>
                   )}
 
-                  <div className="min-w-0">
-                    <h4 className="break-words text-sm font-semibold text-card-foreground">
+                  <div className="min-w-0 space-y-4">
+                    <h4 className="break-words text-lg font-semibold text-card-foreground">
                       {assignment.agentName}
                     </h4>
 
@@ -132,14 +118,15 @@ export default function WorkflowAgentSequence({
                       onClick={() =>
                         setSelectedOutput({
                           agentName: assignment.agentName,
+                  
                           output,
                         })
                       }
                       title="View output"
                       aria-label={`View ${assignment.agentName} output`}
-                      className="rounded-lg p-2 text-primary transition-colors hover:bg-primary/10 hover:text-foreground"
+                      className="rounded-lg p-2 mr-auto text-primary transition-colors hover:bg-primary/10 hover:text-foreground hover:cursor-pointer"
                     >
-                      <FileText size={16} />
+                      <img src="/images/icons/file-text.png"  className="w-8 h-8 object-contain"/>
                     </button>
                   )}
 
@@ -151,7 +138,7 @@ export default function WorkflowAgentSequence({
                         : "Add instructions"
                     }
                     onClick={() => onEditAgent(workflowId, assignment)}
-                    disabled={isRunning}
+                    disabled={isRunning || agentStatus === "completed"}
                   />
 
                   <WorkshopActionButton
@@ -161,7 +148,7 @@ export default function WorkflowAgentSequence({
                       onDeleteAgent(workflowId, assignment.id)
                     }
                     variant="danger"
-                    disabled={isRunning}
+                    disabled={isRunning ||  agentStatus === "completed"}
                   />
                 </div>
               </div>
@@ -213,7 +200,7 @@ export default function WorkflowAgentSequence({
             if (!open) setSelectedOutput(null);
           }}
           agentName={selectedOutput.agentName}
-          assignmentTitle={selectedOutput.agentName}
+         
           output={selectedOutput.output}
         />
       )}

@@ -18,9 +18,10 @@ export interface WorkflowAssignment {
   id: number;
   agentId: number;
   agentName: string;
+  agentType:string,
   instructions: string;
   status: AgentStatus;
-   sequence: number;
+  sequence: number;
 }
 
 export interface Workflow {

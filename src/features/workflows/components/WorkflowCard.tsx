@@ -55,6 +55,8 @@ export default function WorkflowCard({
 
   const isWorkflowRunning = execution?.status === "in_progress";
 
+  const isDelivered = execution?.status === "completed";
+
 
   return (
 
@@ -95,7 +97,7 @@ export default function WorkflowCard({
 
           <button
             onClick={() => onRun(workflow)}
-            disabled={isWorkflowRunning || workflow.assignments.length === 0}
+            disabled={isWorkflowRunning || workflow.assignments.length === 0 || isDelivered}
             title="Start Production"
             aria-label="Start Production"
             className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center transition-all hover:scale-105 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40 disabled:grayscale-100"
@@ -119,7 +121,7 @@ export default function WorkflowCard({
             icon="/images/icons/edit.png"
             label="Edit workflow"
             onClick={() => onEdit(workflow)}
-            disabled={isWorkflowRunning}
+            disabled={isWorkflowRunning || isDelivered}
             size="h-10 w-10"
             iconSize="h-8 w-8"
 

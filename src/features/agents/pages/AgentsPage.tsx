@@ -44,7 +44,7 @@ const statusConfig: Record<
   },
 };
 
-const getWorkerAvatar = (name: string) => {
+export const getWorkerAvatar = (name: string) => {
   const normalizedName = name.toLowerCase();
 
   if (normalizedName === "jingle") {
