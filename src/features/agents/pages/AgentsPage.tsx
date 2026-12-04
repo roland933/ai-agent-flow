@@ -1,24 +1,17 @@
 
 import { useState } from "react";
 import {
-  Plus,
   Bot,
-  Pencil,
-  Trash2,
-  ArrowUpRight,
   CheckCircle2,
   Clock3,
   AlertCircle,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import { HeaderLayout } from "@/components/layout/HeaderLayout";
 import CreateAgentDialog from "@/features/agents/components/CreateAgentDialog";
 import EditAgentDialog from "@/features/agents/components/EditAgentDialog";
-import { useAgentStore } from "@/features/agents/store/agentStore";
 import type { Agent } from "../types/agent";
-import { Button } from "@/features/ui/button/Button";
 import CreateButton from "@/components/common/ui/CreateButton";
 import { useAgents } from "../hooks/useAgents";
 import WorkshopActionButton from "@/components/common/ui/WorkshopActionButton";
@@ -28,6 +21,8 @@ import { useAgentPagination } from "../hooks/use-agent-pagination";
 import Pagination from "@/components/common/ui/Pagination";
 import { AGENT_CONFIG } from "../config/config";
 import { EmptyState } from "@/components/common/ui/EmptyState";
+
+
 const statusConfig: Record<
   string,
   { label: string; className: string; icon: typeof Clock3 }
@@ -52,29 +47,20 @@ const statusConfig: Record<
 const getWorkerAvatar = (name: string) => {
   const normalizedName = name.toLowerCase();
 
-  if (normalizedName.includes("research")) {
+  if (normalizedName === "jingle") {
     return "/images/avatars/research.png";
   }
 
-  if (
-    normalizedName.includes("code") ||
-    normalizedName.includes("developer")
-  ) {
-    return "/images/avatars/code-worker.png";
+  if (normalizedName === "holly") {
+    return "/images/avatars/content-writer.png";
   }
 
-  if (
-    normalizedName.includes("data") ||
-    normalizedName.includes("analyst")
-  ) {
+  if (normalizedName === "frosty") {
     return "/images/avatars/data-analyst.png";
   }
 
-  if (
-    normalizedName.includes("content") ||
-    normalizedName.includes("writer")
-  ) {
-    return "/images/avatars/content-writer.png";
+  if (normalizedName === "tinsel") {
+    return "/images/avatars/code-worker.png";
   }
 
   return null;
@@ -144,10 +130,7 @@ export default function AgentsPage() {
       ) : (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
           {visibleAgents.map((agent) => {
-            const status =
-              statusConfig[agent.status] ?? statusConfig.Idle;
 
-            const StatusIcon = status.icon;
             const avatar = getWorkerAvatar(agent.name);
 
             return (
@@ -172,21 +155,16 @@ export default function AgentsPage() {
                       )}
                     </div>
 
-                    <div className="min-w-0">
+                    <div className="min-w-0 space-y-4">
                       <h3 className="truncate font-semibold text-foreground">
                         {agent.name}
                       </h3>
-
+                        <p className="text-muted-foreground text-sm">{agent.type}</p>
 
                     </div>
                   </div>
 
-                  <span
-                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-1 text-[11px] font-medium ${status.className}`}
-                  >
-                    <StatusIcon size={12} />
-                    {status.label}
-                  </span>
+       
                 </div>
 
                 {/* Description */}
@@ -196,15 +174,7 @@ export default function AgentsPage() {
 
                 {/* Card Footer */}
                 <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <CheckCircle2 size={15} className="text-primary" />
-                    <span>
-                      <strong className="text-foreground">
-                        {agent.tasksCompleted}
-                      </strong>{" "}
-                      completed tasks
-                    </span>
-                  </div>
+          
 
                   <div className="flex items-center gap-1">
 

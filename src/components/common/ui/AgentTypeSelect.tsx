@@ -23,14 +23,16 @@ export default function AgentTypeSelect({
     value: String(agentType.id),
   }));
 
+  
+
   return (
     <FormSelect
       label={label}
       value={value === null ? "" : String(value)}
       onChange={(selectedValue) => onChange(Number(selectedValue))}
       options={options}
-      placeholder={isLoading ? "Loading worker types..." : placeholder}
-      disabled={disabled || isLoading}
+      placeholder={isLoading ? "Loading worker types..." : options.length === 0 ? "No workers yet" : placeholder}
+      disabled={disabled || isLoading || options.length == 0}
     />
   );
 }

@@ -19,6 +19,7 @@ type SelectProps = {
   value: string;
   options: SelectOption[];
   placeholder?: string;
+  disabled?:boolean;
   onChange: (value: string) => void;
 };
 
@@ -27,6 +28,7 @@ export default function Select({
   value,
   options,
   placeholder = "Select an option",
+  disabled,
   onChange,
 }: SelectProps) {
   const id = useId();
@@ -39,7 +41,7 @@ export default function Select({
         </Label>
       )}
 
-      <ShadcnSelect value={value} onValueChange={onChange}>
+      <ShadcnSelect value={value} onValueChange={onChange} disabled={disabled}>
         <SelectTrigger
           id={id}
           className="w-full border-border bg-background text-sm text-foreground focus:ring-primary/30"

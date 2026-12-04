@@ -1,7 +1,7 @@
 
 from sqlalchemy.orm import Session,joinedload,selectinload
 from fastapi import HTTPException
-
+from datetime import datetime, timezone
 from app.models import (
     WorkflowTemplate,
     WorkflowTemplateAssignment,
@@ -22,7 +22,7 @@ from app.models import (
 )
 
 from app.services.base_service import BaseService
-
+from app.enums import ExecutionStatus
 from app.schemas.workflow_template import (
     WorkflowTemplateCreate,
     WorkflowTemplateUpdate,
@@ -280,6 +280,35 @@ class WorkflowTemplateService(
             results.append(workflow_data)
 
         return results
+    
+
+    def delete(
+    self,
+    db: Session,
+    id: int,
+    detail_message: str = "Not found",
+) -> None:
+        try:
+            model = self.get_by_id(db, id, detail_message)
+
+            task:Task = (
+                db.query(Task)
+                .filter(Task.workflow_template_id == id)
+                .one_or_none()
+            )
+
+            if task:
+                if task.status == ExecutionStatus.PENDING:
+                    db.delete(task)
+                else:
+                    task.archived_at = datetime.now(timezone.utc)
+
+            db.delete(model)
+            db.commit()
+
+        except Exception:
+            db.rollback()
+            raise
 
 
 
