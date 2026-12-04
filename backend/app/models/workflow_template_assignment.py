@@ -11,12 +11,12 @@ class WorkflowTemplateAssignment(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
 
     workflow_id: Mapped[int] = mapped_column(
-        ForeignKey("workflow_templates.id"),
+        ForeignKey("workflow_templates.id", ondelete="CASCADE"),
         nullable=False,
     )
 
     agent_id: Mapped[int] = mapped_column(
-        ForeignKey("agents.id"),
+        ForeignKey("agents.id", ondelete="RESTRICT"),
         nullable=False,
     )
 
@@ -34,4 +34,6 @@ class WorkflowTemplateAssignment(Base):
         back_populates="assignments",
     )
 
-    agent: Mapped["Agent"] = relationship()
+    agent: Mapped["Agent"] = relationship(
+        back_populates="workflow_template_assignments",
+    )

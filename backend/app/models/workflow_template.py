@@ -10,35 +10,17 @@ class WorkflowTemplate(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
-    name: Mapped[str] = mapped_column(
-        String(150),
-        nullable=False,
-    )
+    name: Mapped[str] = mapped_column(String(150), nullable=False)
 
-    description: Mapped[str | None] = mapped_column(
-        Text,
-        nullable=True,
-    )
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
 
-    task_title: Mapped[str] = mapped_column(
-        String(150),
-        nullable=False,
-    )
+    task_title: Mapped[str] = mapped_column(String(150), nullable=False)
 
-    task_description: Mapped[str | None] = mapped_column(
-        Text,
-        nullable=True,
-    )
+    task_description: Mapped[str | None] = mapped_column(Text, nullable=True)
 
-    output_name: Mapped[str] = mapped_column(
-        String(150),
-        nullable=False,
-    )
+    output_name: Mapped[str] = mapped_column(String(150), nullable=False)
 
-    output_description: Mapped[str | None] = mapped_column(
-        Text,
-        nullable=True,
-    )
+    output_description: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     output_format: Mapped[str] = mapped_column(
         String(20),
@@ -50,11 +32,10 @@ class WorkflowTemplate(Base):
         back_populates="workflow",
         cascade="all, delete-orphan",
         order_by="WorkflowTemplateAssignment.sequence",
+        passive_deletes=True,
     )
 
     tasks: Mapped[list["Task"]] = relationship(
-        back_populates="workflow_template"
+        back_populates="workflow_template",
+        passive_deletes="all",
     )
-
-
-    
