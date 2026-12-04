@@ -43,7 +43,7 @@ export default function Pagination({
             <button
               key={page}
               onClick={() => onPageChange(page)}
-              className={`h-9 min-w-9 rounded-lg px-3 text-xs font-medium ${
+              className={`h-9 min-w-9 rounded-lg px-3 text-xs font-medium hover:cursor-pointer ${
                 currentPage === page
                   ? "bg-[#8B7CF6] text-white"
                   : "border border-[#303444] text-[#9299AA] hover:bg-[#252B38]"

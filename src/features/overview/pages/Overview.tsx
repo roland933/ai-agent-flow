@@ -235,7 +235,11 @@ export default function Overview() {
             ))}
 
             {workflows.length === 0 && (
-              <EmptyState title="No workflows yet" icon={<GitBranch className="mx-auto mb-3 text-[#777D8B]" size={28} />} />
+              <EmptyState title="No workflows yet" icon={<img
+                src="/images/icons/workshop-operation.png"
+               
+                className="h-9 w-9 object-contain"
+              />} />
 
             )}
           </>

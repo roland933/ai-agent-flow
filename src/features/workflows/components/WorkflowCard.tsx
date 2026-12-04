@@ -165,7 +165,11 @@ export default function WorkflowCard({
 
           {isWorkflowRunning && (
             <div className="mt-3 flex items-center gap-2 text-xs text-primary">
-              <Lock size={13} />
+             <img
+                src="/images/icons/lock-production.png"
+                alt=""
+                className="h-9 w-9 object-contain"
+              />
               Workflow is running. Editing is disabled.
             </div>
           )}

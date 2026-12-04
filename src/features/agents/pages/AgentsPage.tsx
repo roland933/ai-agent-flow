@@ -24,6 +24,9 @@ import { useAgents } from "../hooks/useAgents";
 import WorkshopActionButton from "@/components/common/ui/WorkshopActionButton";
 import type { WorkflowAgent } from "../types/workflow-agent";
 import DeleteAgentDialog from "../components/DeleteAgentDialog";
+import { useAgentPagination } from "../hooks/use-agent-pagination";
+import Pagination from "@/components/common/ui/Pagination";
+import { AGENT_CONFIG } from "../config/config";
 const statusConfig: Record<
   string,
   { label: string; className: string; icon: typeof Clock3 }
@@ -93,6 +96,13 @@ export default function AgentsPage() {
     setSelectedAgentForDelete(agent)
   };
 
+    const {
+      currentPage,
+      setCurrentPage,
+      totalPages,
+      visibleAgents,
+    } = useAgentPagination(agents);
+
   return (
     <DashboardLayout>
 
@@ -139,7 +149,7 @@ export default function AgentsPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {agents.map((agent) => {
+          {visibleAgents.map((agent) => {
             const status =
               statusConfig[agent.status] ?? statusConfig.Idle;
 
@@ -228,6 +238,18 @@ export default function AgentsPage() {
           })}
         </div>
       )}
+
+
+            {totalPages > 1 && (
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                totalItems={agents.length}
+                pageSize={AGENT_CONFIG.PAGE_SIZE}
+                onPageChange={setCurrentPage}
+                itemLabel="agents"
+              />
+            )}
 
       <CreateAgentDialog
         open={createOpen}
