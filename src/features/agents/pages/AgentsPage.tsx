@@ -27,6 +27,7 @@ import DeleteAgentDialog from "../components/DeleteAgentDialog";
 import { useAgentPagination } from "../hooks/use-agent-pagination";
 import Pagination from "@/components/common/ui/Pagination";
 import { AGENT_CONFIG } from "../config/config";
+import { EmptyState } from "@/components/common/ui/EmptyState";
 const statusConfig: Record<
   string,
   { label: string; className: string; icon: typeof Clock3 }
@@ -128,25 +129,18 @@ export default function AgentsPage() {
       />
 
       {agents.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card/50 px-6 py-16 text-center">
-          <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary">
-            <Bot size={30} />
-          </div>
 
-          <h3 className="text-lg font-semibold text-foreground">
-            Your workshop crew is empty
-          </h3>
-
-          <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-            Add your first worker and start building your workshop crew.
-          </p>
-
-          <Button
-            title="Add Worker"
-            icon={<Plus size={17} />}
-            onClick={() => setCreateOpen(true)}
-          />
-        </div>
+        <EmptyState   title="Your workshop crew is empty" 
+                      subtitle="Add your first worker and start building your workshop crew."
+                      icon={<img
+            src="/images/crew-icon.png"
+            alt=""
+            className="h-8 w-8 object-contain"
+          />}
+                      
+                      />
+  
+        
       ) : (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
           {visibleAgents.map((agent) => {

@@ -108,7 +108,7 @@ export default function CreateWorkflowDialog({
             >
                 <TabsList className="mb-4 w-full">
                     <TabsTrigger value="general" className="hover:cursor-pointer">General</TabsTrigger>
-                    <TabsTrigger value="agents" className="hover:cursor-pointer">Agents</TabsTrigger>
+                    <TabsTrigger value="agents" className="hover:cursor-pointer"> Workshop Crew</TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="general">
@@ -120,13 +120,13 @@ export default function CreateWorkflowDialog({
                                 <h3 className="text-base font-semibold text-white">
                                     General
                                 </h3>
-                                <p className="mt-1 text-sm text-slate-400">
+                                <p className="mt-1 text-sm text-muted-foreground">
                                     Basic information about your workflow.
                                 </p>
                             </div>
 
                             <FormField
-                                label="Workflow name"
+                                label="Name"
                                 value={name}
                                 onChange={handleChangeName}
                                 placeholder="e.g. Content research workflow"
@@ -157,13 +157,13 @@ export default function CreateWorkflowDialog({
                                 <h3 className="text-base font-semibold text-white">
                                     Task
                                 </h3>
-                                <p className="mt-1 text-sm text-slate-400">
+                                <p className="mt-1 text-sm  text-muted-foreground">
                                     Define the task shared by all assigned agents.
                                 </p>
                             </div>
 
                             <FormField
-                                label="Task title"
+                                label="Title"
                                 value={taskTitle}
                                 onChange={setTaskTitle}
                                 placeholder="e.g. Research a topic"
@@ -171,7 +171,7 @@ export default function CreateWorkflowDialog({
                             />
 
                             <FormField
-                                label="Task description"
+                                label="Description"
                                 value={taskDescription}
                                 onChange={setTaskDescription}
                                 placeholder="Describe what the agents should accomplish..."
@@ -188,13 +188,13 @@ export default function CreateWorkflowDialog({
                                 <h3 className="text-base font-semibold text-white">
                                     Output
                                 </h3>
-                                <p className="mt-1 text-sm text-slate-400">
+                                <p className="mt-1 text-sm text-muted-foreground">
                                     Configure the expected final result.
                                 </p>
                             </div>
 
                             <FormField
-                                label="Output name"
+                                label="Name"
                                 value={outputName}
                                 onChange={setOutputName}
                                 placeholder="e.g. Research Report"

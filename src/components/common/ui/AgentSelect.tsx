@@ -16,11 +16,12 @@ type AgentSelectProps = {
 export default function AgentSelect({
   value,
   onChange,
-  label = "Agent",
-  placeholder = "Select an agent",
+  label = "Worker",
+  placeholder = "Select a worker",
   includeUnassigned = false,
   disabled = false,
 }: AgentSelectProps) {
+  
   const agents = useAgentStore((state) => state.agents);
 
   const options = useMemo(

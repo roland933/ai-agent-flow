@@ -122,7 +122,7 @@ export default function TasksPage() {
           options={statusOptions}
         />
 
-        <AgentSelect value={agent} onChange={setAgent} />
+       
 
 
       </FilterBox>

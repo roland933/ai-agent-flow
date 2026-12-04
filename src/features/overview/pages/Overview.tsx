@@ -206,7 +206,7 @@ export default function Overview() {
 
             <button
               onClick={() => refetch()}
-              className="mt-4 rounded-xl bg-[#8B7CF6] px-4 py-2 text-white"
+              className="mt-4 rounded-xl bg-primary-foreground px-4 py-2 text-white"
             >
               Try again
             </button>

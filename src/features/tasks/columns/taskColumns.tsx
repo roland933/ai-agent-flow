@@ -46,7 +46,7 @@ export function getTaskColumns({
     },
     {
       key: "agentId",
-      header: "Assigned Agents",
+      header: "Assigned workers",
       cell: (task) => (
         <AssignedAgentsCell
           task={task}
