@@ -26,19 +26,33 @@ const Toaster = ({ ...props }: ToasterProps) => {
           <Loader2Icon className="size-4 animate-spin" />
         ),
       }}
-      style={
-        {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
-          "--border-radius": "var(--radius)",
-        } as React.CSSProperties
-      }
-      toastOptions={{
-        classNames: {
-          toast: "cn-toast",
-        },
-      }}
+    style={
+  {
+    "--normal-bg": "#173D32",
+    "--normal-text": "#F4F0E5",
+    "--normal-border": "#315C49",
+    "--border-radius": "var(--radius)",
+    "--success-bg": "#173D32",
+    "--success-text": "#F4F0E5",
+    "--success-border": "#477A5B",
+    "--error-bg": "#4A2929",
+    "--error-text": "#FCE8E6",
+    "--error-border": "#854B45",
+    "--warning-bg": "#493B22",
+    "--warning-text": "#F9EBCB",
+    "--warning-border": "#806536",
+    "--info-bg": "#263D46",
+    "--info-text": "#E5F0F2",
+    "--info-border": "#45636B",
+  } as React.CSSProperties
+}
+toastOptions={{
+  classNames: {
+    toast: "cn-toast",
+    title: "font-medium",
+    description: "text-[#D5E2D9]",
+  },
+}}
       {...props}
     />
   )

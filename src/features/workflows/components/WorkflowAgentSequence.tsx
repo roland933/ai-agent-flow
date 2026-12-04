@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { ArrowRight, FileText, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 
 import type { WorkflowAssignment } from "../types/workflow";
 import { default as WorkflowStatusBadge } from "./WorkflowStatusBadge";
@@ -41,7 +41,25 @@ export default function WorkflowAgentSequence({
     output: string;
   } | null>(null);
 
-  const {data:agents} = useAgents()
+  const { data: agents } = useAgents();
+
+  const getAgentCardStyle = (status: string) => {
+  switch (status) {
+    case "running":
+    case "in_progress":
+      return "border-blue-500/50 bg-blue-500/5";
+
+    case "delivered":
+    case "completed":
+      return "border-emerald-500/50 bg-emerald-500/5";
+
+    case "failed":
+      return "border-red-500/50 bg-red-500/5";
+
+    default:
+      return "border-border bg-card";
+  }
+};
 
   return (
     <>
@@ -57,12 +75,12 @@ export default function WorkflowAgentSequence({
 
       <div className="flex items-stretch gap-3 overflow-x-auto pb-3">
         {assignments.map((assignment, index) => {
-         const result = execution?.results.find(
-  (item) => item.assignment_id === assignment.id
+       const result = execution?.results.find(
+  (item) => item.agent_id === assignment.agentId
 );
 
-         
-            
+
+
           const agentStatus =
             result?.status === "in_progress"
               ? "running"
@@ -70,7 +88,7 @@ export default function WorkflowAgentSequence({
 
           const output = result?.output?.result;
           const avatar = getWorkerAvatar(assignment.agentName);
-          
+
           const agentType = agents?.find(agent => agent.agentTypeId == assignment.agentId)?.type ?? "Worker"
 
           return (
@@ -78,14 +96,14 @@ export default function WorkflowAgentSequence({
               key={assignment.id}
               className="flex shrink-0 items-center gap-3"
             >
-              <div className="flex min-h-[210px] w-[260px] flex-col rounded-xl border border-border bg-card p-4 transition-colors">
+              <div   className={`flex min-h-[210px] w-[260px] flex-col rounded-xl border p-4 transition-colors ${getAgentCardStyle(agentStatus)}`}>
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                     {String(index + 1).padStart(2, "0")}
                   </span>
 
                   <span className="text-xs text-muted-foreground">
-                   {agentType}
+                    {agentType}
                   </span>
                 </div>
 
@@ -108,7 +126,7 @@ export default function WorkflowAgentSequence({
                     </h4>
 
                     <div className="mt-2">
-                      <WorkflowStatusBadge status={agentStatus} />
+                      <WorkflowStatusBadge status={agentStatus}  />
                     </div>
                   </div>
                 </div>
@@ -120,7 +138,7 @@ export default function WorkflowAgentSequence({
                       onClick={() =>
                         setSelectedOutput({
                           agentName: assignment.agentName,
-                  
+
                           output,
                         })
                       }
@@ -128,7 +146,7 @@ export default function WorkflowAgentSequence({
                       aria-label={`View ${assignment.agentName} output`}
                       className="rounded-lg p-2 mr-auto text-primary transition-colors hover:bg-primary/10 hover:text-foreground hover:cursor-pointer"
                     >
-                      <img src="/images/icons/file-text.png"  className="w-8 h-8 object-contain"/>
+                      <img src="/images/icons/file-text.png" className="w-8 h-8 object-contain" />
                     </button>
                   )}
 
@@ -150,17 +168,17 @@ export default function WorkflowAgentSequence({
                       onDeleteAgent(workflowId, assignment.id)
                     }
                     variant="danger"
-                    disabled={isRunning ||  agentStatus === "completed"}
+                    disabled={isRunning || agentStatus === "completed"}
                   />
                 </div>
               </div>
 
               {index !== assignments.length - 1 && (
-              <img
-  src="/images/icons/arrow-right.png"
-  alt=""
-  className="h-5 w-5 shrink-0 object-contain"
-/>
+                <img
+                  src="/images/icons/arrow-right.png"
+                  alt=""
+                  className="h-5 w-5 shrink-0 object-contain"
+                />
               )}
             </div>
           );
@@ -169,11 +187,11 @@ export default function WorkflowAgentSequence({
         {assignments.length < maxAgents && (
           <>
             {assignments.length > 0 && (
-           <img
-    src="/images/icons/arrow-right.png"
-    alt=""
-    className="h-5 w-5 shrink-0 self-center object-contain"
-  />
+              <img
+                src="/images/icons/arrow-right.png"
+                alt=""
+                className="h-5 w-5 shrink-0 self-center object-contain"
+              />
             )}
 
             <button
@@ -202,7 +220,7 @@ export default function WorkflowAgentSequence({
             if (!open) setSelectedOutput(null);
           }}
           agentName={selectedOutput.agentName}
-         
+
           output={selectedOutput.output}
         />
       )}

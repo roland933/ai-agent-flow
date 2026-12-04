@@ -132,6 +132,7 @@ export default function AgentsPage() {
           {visibleAgents.map((agent) => {
 
             const avatar = getWorkerAvatar(agent.name);
+            
 
             return (
               <div

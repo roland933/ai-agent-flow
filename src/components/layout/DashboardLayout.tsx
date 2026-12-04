@@ -12,7 +12,7 @@ export default function DashboardLayout({
   children,
 }: DashboardLayoutProps) {
      const location = useLocation();
-     console.log(location)
+    
   return (
     <div className="relative min-h-screen overflow-hidden bg-background text-foreground">
       {/* Christmas snowfall */}

@@ -170,7 +170,7 @@ export default function WorkflowCard({
              <img
                 src="/images/icons/lock-production.png"
                 alt=""
-                className="h-9 w-9 object-contain"
+                className="h-6 w-6 object-contain"
               />
               Workflow is running. Editing is disabled.
             </div>
