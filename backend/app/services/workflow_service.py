@@ -64,17 +64,19 @@ class WorkflowService:
                 agent_type = assignment.agent.agent_type
 
                 result = await llm_service.execute_agent(
-                    agent_name=assignment.agent.name,
-                    agent_type_name=agent_type.name,
-                    agent_type_description=agent_type.description,
-                    agent_role=agent_type.role,
-                    agent_responsibilities=agent_type.responsibilities,
-                    agent_expected_output=agent_type.expected_output,
-                    agent_constraints=agent_type.constraints,
-                    assignment_title=assignment.title,
-                    assignment_description=assignment.description,
-                    previous_output=previous_output,
-                )
+                        agent_name=assignment.agent.name,
+                        agent_type_name=agent_type.name,
+                        agent_type_description=agent_type.description,
+                        agent_role=agent_type.role,
+                        agent_responsibilities=agent_type.responsibilities,
+                        agent_expected_output=agent_type.expected_output,
+                        agent_constraints=agent_type.constraints,
+                        task_title=task.title,
+                        task_description=task.description,
+                        assignment_title=assignment.title,
+                        assignment_description=assignment.description,
+                        previous_output=previous_output,
+                    )
 
                 assignment.output_data = {
                     "result": result,

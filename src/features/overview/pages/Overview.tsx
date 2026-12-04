@@ -105,12 +105,12 @@ export default function Overview() {
   const {
     handleRun,
     activeTaskId,
-    execution,
+    executions,
     isPolling,
     activeWorkflowId,
     isError: IsRunnerError,
     error: executionError,
-  } = useWorkflowRunner();
+  } = useWorkflowRunner(workflows)
 
 
   const toggleExpanded = (id: number) => {
@@ -228,9 +228,7 @@ export default function Overview() {
                 onEditAgent={openEditAssignmentModal}
                 onDeleteAgent={handleDeleteAgent}
                 onAddAgent={openAddAssignmentModal}
-                execution={
-                  activeWorkflowId === workflow.id ? execution ?? null : null
-                }
+              execution={executions[workflow.id] ?? null}
               />
             ))}
 

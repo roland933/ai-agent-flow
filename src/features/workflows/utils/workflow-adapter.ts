@@ -27,7 +27,8 @@ export function mapWorkflowFromApi(
     taskTitle: data.task_title,
     taskDescription: data.task_description ?? "",
     taskStatus: mapTaskStatus(data.last_run?.status),
-
+    lastRunId: data.last_run?.id ?? null,
+    
     assignments: data.assignments.map((assignment) => ({
       id: assignment.id,
       agentId: assignment.agent_id,
@@ -35,6 +36,7 @@ export function mapWorkflowFromApi(
       instructions: assignment.instructions ?? "",
       status: "idle",
       sequence: assignment.sequence,
+    
     })),
 
     outputName: data.output_name,

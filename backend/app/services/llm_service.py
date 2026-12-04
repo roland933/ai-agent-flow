@@ -4,6 +4,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+
 class LLMService:
 
     def __init__(self):
@@ -11,20 +12,21 @@ class LLMService:
         self.model = os.getenv("OLLAMA_MODEL", "qwen2.5:1.5b")
         self.timeout = float(os.getenv("OLLAMA_TIMEOUT", "300"))
 
-
     async def execute_agent(
-   self,
-    agent_name: str,
-    agent_type_name: str,
-    agent_type_description: str | None,
-    agent_role: str | None,
-    agent_responsibilities: str | None,
-    agent_expected_output: str | None,
-    agent_constraints: str | None,
-    assignment_title: str,
-    assignment_description: str | None,
-    previous_output: str | None
-) -> str:
+        self,
+        agent_name: str,
+        agent_type_name: str,
+        agent_type_description: str | None,
+        agent_role: str | None,
+        agent_responsibilities: str | None,
+        agent_expected_output: str | None,
+        agent_constraints: str | None,
+        task_title: str,
+        task_description: str | None,
+        assignment_title: str,
+        assignment_description: str | None,
+        previous_output: str | None,
+    ) -> str:
 
         prompt = self.build_prompt(
             agent_name=agent_name,
@@ -34,6 +36,8 @@ class LLMService:
             agent_responsibilities=agent_responsibilities,
             agent_expected_output=agent_expected_output,
             agent_constraints=agent_constraints,
+            task_title=task_title,
+            task_description=task_description,
             assignment_title=assignment_title,
             assignment_description=assignment_description,
             previous_output=previous_output,
@@ -42,8 +46,6 @@ class LLMService:
         result = await self.generate(prompt)
 
         return result
-
-
 
     def build_prompt(
         self,
@@ -54,21 +56,26 @@ class LLMService:
         agent_responsibilities: str | None,
         agent_expected_output: str | None,
         agent_constraints: str | None,
+        task_title: str,
+        task_description: str | None,
         assignment_title: str,
         assignment_description: str | None,
-        previous_output: str | None
+        previous_output: str | None,
     ) -> str:
 
         if previous_output:
-             logger.info("Previous output detected. Entering previous agent context branch.")
-             logger.info("Previous output length: %s characters", len(previous_output))
+            logger.info(
+                "Previous output detected. Entering previous agent context branch."
+            )
+            logger.info(
+                "Previous output length: %s characters",
+                len(previous_output),
+            )
 
+            previous_agent_context = f"""
+            PREVIOUS AGENT'S RESULT:
 
-             previous_agent_context = f"""
-             PREVIOUS AGENT'S RESULT:
-
-             {previous_output}
-             
+            {previous_output}
 
             IMPORTANT WORKFLOW RULES:
 
@@ -81,7 +88,10 @@ class LLMService:
             - If information is missing, explicitly identify the gap.
             """
         else:
-            logger.info("No previous output. Entering first agent context branch.")
+            logger.info(
+                "No previous output. Entering first agent context branch."
+            )
+
             previous_agent_context = """
             You are the first agent in this workflow.
             Start the assigned task from the beginning.
@@ -102,10 +112,16 @@ class LLMService:
         YOUR RESPONSIBILITIES:
         {agent_responsibilities or "Follow the specific task instructions."}
 
-        YOUR TASK:
+        SHARED TASK:
+        {task_title}
+
+        SHARED TASK DESCRIPTION:
+        {task_description or "No task description provided."}
+
+        YOUR ASSIGNED TASK:
         {assignment_title}
 
-        TASK INSTRUCTIONS:
+        YOUR ASSIGNED TASK DESCRIPTION:
         {assignment_description or "No additional instructions provided."}
 
         EXPECTED OUTPUT:
@@ -117,8 +133,13 @@ class LLMService:
         {previous_agent_context}
 
         GENERAL RULES:
+
         - Follow your assigned role and responsibilities.
+        - The shared task describes the overall goal of the workflow.
+        - Your assigned task defines the specific work you must perform.
         - Focus only on your specific task.
+        - Use the previous agent's result when available and relevant.
+        - Do not repeat work that has already been completed by previous agents.
         - Produce actual results, not a description of how you would work.
         - Follow the expected output structure.
         - Respect all constraints.
@@ -135,8 +156,6 @@ class LLMService:
 
         return prompt.strip()
 
-
-
     async def generate(self, prompt: str) -> str:
         try:
             async with httpx.AsyncClient(timeout=self.timeout) as client:
@@ -145,8 +164,8 @@ class LLMService:
                     json={
                         "model": self.model,
                         "prompt": prompt,
-                        "stream": False
-                    }
+                        "stream": False,
+                    },
                 )
 
                 response.raise_for_status()

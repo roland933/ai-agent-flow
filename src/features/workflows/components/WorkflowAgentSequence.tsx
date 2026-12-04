@@ -57,9 +57,11 @@ export default function WorkflowAgentSequence({
 
       <div className="flex items-stretch gap-3 overflow-x-auto pb-3">
         {assignments.map((assignment, index) => {
-          const result = execution?.results.find(
-            (item) => item.agent_id === assignment.agentId
-          );
+         const result = execution?.results.find(
+  (item) => item.assignment_id === assignment.id
+);
+
+         
             
           const agentStatus =
             result?.status === "in_progress"

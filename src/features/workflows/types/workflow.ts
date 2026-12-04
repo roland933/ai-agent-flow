@@ -35,6 +35,7 @@ export interface Workflow {
   outputName: string;
   outputDescription: string;
   outputFormat: OutputFormat;
+  lastRunId: number | null;
 }
 
 
