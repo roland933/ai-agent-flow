@@ -17,13 +17,16 @@ def seed_agent_types():
             )
 
             if existing:
-                print(f"Already exists: {agent_type_data['name']}")
-                continue
+                for key, value in agent_type_data.items():
+                    setattr(existing, key, value)
 
-            agent_type = AgentType(**agent_type_data)
+                print(f"Updated: {agent_type_data['name']}")
 
-            db.add(agent_type)
-            print(f"Created: {agent_type_data['name']}")
+            else:
+                agent_type = AgentType(**agent_type_data)
+                db.add(agent_type)
+
+                print(f"Created: {agent_type_data['name']}")
 
         db.commit()
 

@@ -8,14 +8,30 @@ WORKFLOW_TEMPLATES = [
         "name": "Wishlist Processing",
         "description": "Analyzes, organizes and validates a user-provided wishlist using a multi-agent workflow.",
         "task_title": "Process a Wishlist",
-        "task_description": (
-            "Analyze and organize the provided wishlist. "
-            "Identify individual wishes, categorize related items, "
-            "preserve the user's original intentions and identify "
-            "ambiguous or incomplete information. Finally, verify "
-            "that the organized wishlist accurately represents "
-            "the original input."
-        ),
+        "task_description": """
+        Process the following sample wishlist.
+
+        Wishlist:
+
+        - A compact mechanical keyboard with wireless connectivity.
+        - A comfortable gaming headset with good sound quality.
+        - Specialty coffee beans, preferably medium roast.
+        - A minimalist desk lamp with adjustable brightness.
+        - Something related to science fiction movies.
+
+        Additional preferences:
+
+        - The user prefers practical and high-quality products.
+        - Minimalist design is preferred.
+        - Avoid unnecessary or overly complicated items.
+
+        Your task is to analyze, organize and validate this wishlist.
+
+        Preserve all original wishes and preferences.
+        Do not invent additional requirements or assume priorities
+        that are not explicitly stated.
+        """,
+        
         "output_name": "Organized Wishlist",
         "output_description": (
             "A structured and categorized wishlist containing "
@@ -51,17 +67,52 @@ WORKFLOW_TEMPLATES = [
             },
             {
                 "agent_name": "Frosty",
-                "instructions": (
-                    "Inspect the final wishlist created by Holly. "
-                    "Compare it against the original user input "
-                    "and Jingle's analysis. Verify completeness, "
-                    "accuracy, preservation of original meaning, "
-                    "categorization and unsupported information. "
-                    "Identify omissions, inconsistencies and "
-                    "potential hallucinations. Do not rewrite "
-                    "or modify the wishlist. Provide a structured "
-                    "quality inspection report and final verdict."
-                ),
+             "instructions": (
+    "Act exclusively as an independent quality inspector. "
+    "Your only responsibility is to evaluate the wishlist created by Holly.\n\n"
+
+    "Do NOT recreate, rewrite, summarize, reorganize, or categorize "
+    "the original wishlist. Do NOT produce a second version of Holly's work.\n\n"
+
+    "Do NOT repeat the original wishlist, Holly's overview, categories, "
+    "preferences, observations, recommendations, or conclusions.\n\n"
+
+    "Start directly with the quality inspection report.\n\n"
+
+    "Compare Holly's final wishlist against the original user input "
+    "and use Jingle's analysis as supporting context.\n\n"
+
+    "Check the following:\n"
+    "1. Completeness: Are all original wishes and preferences preserved?\n"
+    "2. Meaning preservation: Has the meaning of any wish been changed "
+    "or narrowed?\n"
+    "3. Categorization: Are all wishes assigned to appropriate categories?\n"
+    "4. Accuracy: Are the original details represented correctly?\n"
+    "5. Unsupported information: Has Holly introduced assumptions, "
+    "invented details, priorities, or requirements?\n"
+    "6. Consistency: Are there contradictions or inconsistencies "
+    "in Holly's output?\n\n"
+
+    "Pay special attention to whether information explicitly present "
+    "in the original input is incorrectly reported as missing or ambiguous.\n\n"
+
+    "For every issue found, identify the affected wish, explain the "
+    "problem, and provide the reason based on the original input.\n\n"
+
+    "Your output must contain ONLY these sections:\n"
+    "- Quality Inspection Results\n"
+    "- Identified Issues\n"
+    "- Recommended Corrections\n"
+    "- Final Verdict\n\n"
+
+    "Use Approved only if no significant issues are found. "
+    "If any omission, meaning change, incorrect detail, or unsupported "
+    "information is identified, use Needs Correction.\n\n"
+
+    "Do not fix the wishlist yourself. Do not repeat content simply "
+    "to demonstrate that you have understood it. Your task is to "
+    "inspect, identify problems, and report your findings."
+),
                 "sequence": 3,
             },
         ],

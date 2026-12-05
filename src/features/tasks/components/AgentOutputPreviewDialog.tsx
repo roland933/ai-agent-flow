@@ -144,7 +144,7 @@ export function AgentOutputPreviewDialog({
                     <ReactMarkdown
                         components={{
                             h3: ({ children }) => (
-                                <h3 className="mb-5 mt-9 rounded-t-xl border border-amber-200 border-b-2 bg-emerald-900 px-5 py-4 text-lg font-bold text-amber-50">
+                                <h3 className="mb-5 mt-9 rounded-t-xl border-b border-amber-200 border-b-2 px-5 py-4 text-lg font-bold text-emerald-800">
                                     {children}
                                 </h3>
                             ),

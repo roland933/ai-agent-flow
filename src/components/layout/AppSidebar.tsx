@@ -13,11 +13,7 @@ const navigation = [
     icon: "/images/crew-icon.png",
     path: "/agents",
   },
-  {
-    label: "Tasks",
-    icon: "/images/tasks-icon.png",
-    path: "/tasks",
-  },
+  
 ];
 
 const linkClasses = ({ isActive }: { isActive: boolean }) =>

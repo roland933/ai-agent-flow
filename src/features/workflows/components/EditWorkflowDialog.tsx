@@ -222,7 +222,7 @@ export default function EditWorkflowDialog({
                 onChange={setTaskDescription}
                 placeholder="Describe what the agents should accomplish..."
                 multiline
-                rows={4}
+                rows={8}
               />
             </section>
 
