@@ -3,6 +3,7 @@ from app.db.session import SessionLocal
 from app.models import AgentType,Agent
 from app.seeds.agent_types import AGENT_TYPES
 from app.seeds.agents import AGENTS
+from app.seeds.workflow_templates import seed_workflow_templates
 
 def seed_agent_types():
     db = SessionLocal()
@@ -66,3 +67,5 @@ def seed_agents():
 if __name__ == "__main__":
     seed_agent_types()
     seed_agents()
+    seed_workflow_templates()
+

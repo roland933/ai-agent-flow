@@ -157,10 +157,10 @@ export default function AgentsPage() {
                     </div>
 
                     <div className="min-w-0 space-y-4">
-                      <h3 className="truncate font-semibold text-foreground">
+                      <h3 className="truncate font-semibold text-foreground text-xl">
                         {agent.name}
                       </h3>
-                        <p className="text-muted-foreground text-sm">{agent.type}</p>
+                        <p className="text-muted-foreground text-md">{agent.type}</p>
 
                     </div>
                   </div>

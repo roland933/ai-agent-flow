@@ -1,9 +1,5 @@
 
 import { useState, useEffect } from "react";
-import {
-  GitBranch,
-  Plus,
-} from "lucide-react";
 
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import {
@@ -157,7 +153,7 @@ export default function Overview() {
           <img
             src="/images/workshop-icon.png"
             alt=""
-           className="h-10 w-10 object-contain"
+            className="h-10 w-10 object-contain"
           />
         }
       >
@@ -228,14 +224,14 @@ export default function Overview() {
                 onEditAgent={openEditAssignmentModal}
                 onDeleteAgent={handleDeleteAgent}
                 onAddAgent={openAddAssignmentModal}
-              execution={executions[workflow.id] ?? null}
+                execution={executions[workflow.id] ?? null}
               />
             ))}
 
             {workflows.length === 0 && (
               <EmptyState title="No workflows yet" icon={<img
                 src="/images/icons/workshop-operation.png"
-               
+
                 className="h-9 w-9 object-contain"
               />} />
 
