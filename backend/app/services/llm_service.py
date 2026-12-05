@@ -171,10 +171,15 @@ class LLMService:
                 response = await client.post(
                     f"{self.base_url}/api/generate",
                     json={
-                        "model": self.model,
-                        "prompt": prompt,
-                        "stream": False,
+                    "model": self.model,
+                    "prompt": prompt,
+                    "stream": False,
+                    "options": {
+                        "temperature": 0.1,
+                        "top_p": 0.8,
+                        "seed": 42,
                     },
+                },
                 )
 
                 response.raise_for_status()
